@@ -1,0 +1,811 @@
+{
+    "patient": {
+        "id": "P-1001",
+        "insurance_id": "SYN-10016830",
+        "first_name": "Lena",
+        "last_name": "Hoffmann",
+        "name": "Lena Hoffmann",
+        "sex": "female",
+        "birth_date": "1991-04-12",
+        "age": 35,
+        "street": "Bahnhofstra\u00dfe 18",
+        "postal_code": "20359",
+        "city": "Hamburg",
+        "state": "Hamburg",
+        "email": "lena.hoffmann@example.org",
+        "phone": "+49 67 555-4882",
+        "insurer": "BKK Nordlicht"
+    },
+    "generated_at": "2026-11-28T17:15:17.175183",
+    "exposure_index": 96,
+    "level": "critical",
+    "headline": "Your medical data appears in 3 known leaks. Exposure level: very high.",
+    "totals": {
+        "incidents": 3,
+        "identified_incidents": 2,
+        "pseudonymised_incidents": 1,
+        "categories": 12,
+        "records_leaked": 29,
+        "records_total": 77,
+        "first_leak": "2024-01-22",
+        "latest_leak": "2025-02-18"
+    },
+    "incidents": [
+        {
+            "incident": {
+                "id": "INC-2025-04",
+                "title": "DIAB-NET registry export leak",
+                "source": {
+                    "id": "SRC-REG",
+                    "name": "DIAB-NET Research Registry",
+                    "kind": "research",
+                    "kind_label": "Research registry",
+                    "city": "Heidelberg",
+                    "description": "Pseudonymised research registry of diabetes patients."
+                },
+                "type": "insider",
+                "type_label": "Insider or export error",
+                "status": "confirmed",
+                "breach_date": "2025-02-03",
+                "discovered_date": "2025-02-18",
+                "published_on": "Shared on a data-trading forum",
+                "description": "A research export for a partner institute was copied by an insider. The data is pseudonymised (no names), but contains year of birth, 3-digit postcode, sex, diagnoses, lab values, medication and genetic markers.",
+                "identifiability": "pseudonymised",
+                "identifiers": [
+                    {
+                        "category": "birth_date",
+                        "label": "Date of birth",
+                        "level": "year",
+                        "level_label": "Year only"
+                    },
+                    {
+                        "category": "sex",
+                        "label": "Sex",
+                        "level": "full",
+                        "level_label": "Sex"
+                    },
+                    {
+                        "category": "region",
+                        "label": "Place of residence",
+                        "level": "postal3",
+                        "level_label": "First 3 digits of postcode"
+                    }
+                ],
+                "categories_exposed": [
+                    {
+                        "id": "genetic",
+                        "label": "Genetic data",
+                        "group": "sensitive",
+                        "sensitivity": 10
+                    },
+                    {
+                        "id": "diagnoses",
+                        "label": "Diagnoses",
+                        "group": "clinical",
+                        "sensitivity": 6
+                    },
+                    {
+                        "id": "medications",
+                        "label": "Medications",
+                        "group": "clinical",
+                        "sensitivity": 5
+                    },
+                    {
+                        "id": "lab_results",
+                        "label": "Laboratory results",
+                        "group": "clinical",
+                        "sensitivity": 5
+                    }
+                ],
+                "reported_total": 18500,
+                "demo_affected": 2
+            },
+            "role": "pseudonymised",
+            "impact": 61,
+            "records_leaked": 14,
+            "categories": [
+                {
+                    "category": "genetic",
+                    "label": "Genetic data",
+                    "group": "sensitive",
+                    "sensitivity": 10,
+                    "records_leaked": 1,
+                    "records_total": 1,
+                    "incident_ids": [
+                        "INC-2025-04"
+                    ],
+                    "identified": false
+                },
+                {
+                    "category": "diagnoses",
+                    "label": "Diagnoses",
+                    "group": "clinical",
+                    "sensitivity": 6,
+                    "records_leaked": 1,
+                    "records_total": 1,
+                    "incident_ids": [
+                        "INC-2025-04"
+                    ],
+                    "identified": false
+                },
+                {
+                    "category": "medications",
+                    "label": "Medications",
+                    "group": "clinical",
+                    "sensitivity": 5,
+                    "records_leaked": 2,
+                    "records_total": 3,
+                    "incident_ids": [
+                        "INC-2025-04"
+                    ],
+                    "identified": false
+                },
+                {
+                    "category": "lab_results",
+                    "label": "Laboratory results",
+                    "group": "clinical",
+                    "sensitivity": 5,
+                    "records_leaked": 10,
+                    "records_total": 14,
+                    "incident_ids": [
+                        "INC-2025-04"
+                    ],
+                    "identified": false
+                }
+            ],
+            "identifiers": [
+                {
+                    "category": "birth_date",
+                    "label": "Date of birth",
+                    "level": "year",
+                    "level_label": "Year only"
+                },
+                {
+                    "category": "sex",
+                    "label": "Sex",
+                    "level": "full",
+                    "level_label": "Sex"
+                },
+                {
+                    "category": "region",
+                    "label": "Place of residence",
+                    "level": "postal3",
+                    "level_label": "First 3 digits of postcode"
+                }
+            ],
+            "added_at": "2025-02-18T12:00:00",
+            "meaning": "The file does not contain your name (it is pseudonymised), but it holds genetic data, diagnoses, medications and laboratory results together with generalised personal details. It can become attributable to you if it is combined with another leak."
+        },
+        {
+            "incident": {
+                "id": "INC-2024-03",
+                "title": "FitBand Cloud credential-stuffing attack",
+                "source": {
+                    "id": "SRC-WEAR",
+                    "name": "FitBand Cloud",
+                    "kind": "wearable_cloud",
+                    "kind_label": "Wearable cloud",
+                    "city": "Dublin",
+                    "description": "Cloud service of a fitness-tracker vendor: activity, heart rate, GPS."
+                },
+                "type": "credential_stuffing",
+                "type_label": "Credential stuffing / account takeover",
+                "status": "confirmed",
+                "breach_date": "2024-07-30",
+                "discovered_date": "2024-08-09",
+                "published_on": "Sold on a criminal marketplace",
+                "description": "Attackers reused passwords from older leaks to take over user accounts and downloaded activity, heart-rate and GPS histories.",
+                "identifiability": "identified",
+                "identifiers": [
+                    {
+                        "category": "name",
+                        "label": "Full name",
+                        "level": "full",
+                        "level_label": "Full name"
+                    },
+                    {
+                        "category": "contact",
+                        "label": "Address & contact details",
+                        "level": "full",
+                        "level_label": "Full address & contact"
+                    },
+                    {
+                        "category": "birth_date",
+                        "label": "Date of birth",
+                        "level": "exact",
+                        "level_label": "Exact date"
+                    },
+                    {
+                        "category": "sex",
+                        "label": "Sex",
+                        "level": "full",
+                        "level_label": "Sex"
+                    }
+                ],
+                "categories_exposed": [
+                    {
+                        "id": "location",
+                        "label": "Location history",
+                        "group": "wearable",
+                        "sensitivity": 7
+                    },
+                    {
+                        "id": "wearable_heart",
+                        "label": "Heart rate & ECG",
+                        "group": "wearable",
+                        "sensitivity": 5
+                    },
+                    {
+                        "id": "wearable_activity",
+                        "label": "Activity & sleep",
+                        "group": "wearable",
+                        "sensitivity": 3
+                    }
+                ],
+                "reported_total": 640000,
+                "demo_affected": 3
+            },
+            "role": "identified",
+            "impact": 51,
+            "records_leaked": 15,
+            "categories": [
+                {
+                    "category": "location",
+                    "label": "Location history",
+                    "group": "wearable",
+                    "sensitivity": 7,
+                    "records_leaked": 3,
+                    "records_total": 7,
+                    "incident_ids": [
+                        "INC-2024-03"
+                    ],
+                    "identified": true
+                },
+                {
+                    "category": "wearable_heart",
+                    "label": "Heart rate & ECG",
+                    "group": "wearable",
+                    "sensitivity": 5,
+                    "records_leaked": 6,
+                    "records_total": 15,
+                    "incident_ids": [
+                        "INC-2024-03"
+                    ],
+                    "identified": true
+                },
+                {
+                    "category": "wearable_activity",
+                    "label": "Activity & sleep",
+                    "group": "wearable",
+                    "sensitivity": 3,
+                    "records_leaked": 6,
+                    "records_total": 15,
+                    "incident_ids": [
+                        "INC-2024-03"
+                    ],
+                    "identified": true
+                }
+            ],
+            "identifiers": [
+                {
+                    "category": "name",
+                    "label": "Full name",
+                    "level": "full",
+                    "level_label": "Full name"
+                },
+                {
+                    "category": "contact",
+                    "label": "Address & contact details",
+                    "level": "full",
+                    "level_label": "Full address & contact"
+                },
+                {
+                    "category": "birth_date",
+                    "label": "Date of birth",
+                    "level": "exact",
+                    "level_label": "Exact date"
+                },
+                {
+                    "category": "sex",
+                    "label": "Sex",
+                    "level": "full",
+                    "level_label": "Sex"
+                }
+            ],
+            "added_at": "2024-08-09T12:00:00",
+            "meaning": "The leaked file contains your full name and address & contact details together with location history, heart rate & ECG and activity & sleep. Anyone who holds it can see which medical data belongs to you."
+        },
+        {
+            "incident": {
+                "id": "INC-2024-02",
+                "title": "LabNord Diagnostics exposed storage bucket",
+                "source": {
+                    "id": "SRC-LAB",
+                    "name": "LabNord Diagnostics",
+                    "kind": "laboratory",
+                    "kind_label": "Medical laboratory",
+                    "city": "Hamburg",
+                    "description": "Large diagnostic laboratory chain: blood tests and genetic tests."
+                },
+                "type": "misconfiguration",
+                "type_label": "Misconfigured cloud storage",
+                "status": "confirmed",
+                "breach_date": "2024-01-05",
+                "discovered_date": "2024-01-22",
+                "published_on": "Publicly reachable cloud storage",
+                "description": "A cloud storage bucket holding lab reports and genetic test results was reachable without a password for 17 days. Security researchers found it and the data was already copied by third parties.",
+                "identifiability": "identified",
+                "identifiers": [
+                    {
+                        "category": "name",
+                        "label": "Full name",
+                        "level": "full",
+                        "level_label": "Full name"
+                    },
+                    {
+                        "category": "contact",
+                        "label": "Address & contact details",
+                        "level": "full",
+                        "level_label": "Full address & contact"
+                    },
+                    {
+                        "category": "birth_date",
+                        "label": "Date of birth",
+                        "level": "exact",
+                        "level_label": "Exact date"
+                    },
+                    {
+                        "category": "sex",
+                        "label": "Sex",
+                        "level": "full",
+                        "level_label": "Sex"
+                    }
+                ],
+                "categories_exposed": [
+                    {
+                        "id": "genetic",
+                        "label": "Genetic data",
+                        "group": "sensitive",
+                        "sensitivity": 10
+                    },
+                    {
+                        "id": "lab_results",
+                        "label": "Laboratory results",
+                        "group": "clinical",
+                        "sensitivity": 5
+                    }
+                ],
+                "reported_total": 1900000,
+                "demo_affected": 3
+            },
+            "role": "identified",
+            "impact": 56,
+            "records_leaked": 7,
+            "categories": [
+                {
+                    "category": "genetic",
+                    "label": "Genetic data",
+                    "group": "sensitive",
+                    "sensitivity": 10,
+                    "records_leaked": 1,
+                    "records_total": 1,
+                    "incident_ids": [
+                        "INC-2024-02"
+                    ],
+                    "identified": true
+                },
+                {
+                    "category": "lab_results",
+                    "label": "Laboratory results",
+                    "group": "clinical",
+                    "sensitivity": 5,
+                    "records_leaked": 6,
+                    "records_total": 14,
+                    "incident_ids": [
+                        "INC-2024-02"
+                    ],
+                    "identified": true
+                }
+            ],
+            "identifiers": [
+                {
+                    "category": "name",
+                    "label": "Full name",
+                    "level": "full",
+                    "level_label": "Full name"
+                },
+                {
+                    "category": "contact",
+                    "label": "Address & contact details",
+                    "level": "full",
+                    "level_label": "Full address & contact"
+                },
+                {
+                    "category": "birth_date",
+                    "label": "Date of birth",
+                    "level": "exact",
+                    "level_label": "Exact date"
+                },
+                {
+                    "category": "sex",
+                    "label": "Sex",
+                    "level": "full",
+                    "level_label": "Sex"
+                }
+            ],
+            "added_at": "2024-01-22T12:00:00",
+            "meaning": "The leaked file contains your full name and address & contact details together with genetic data and laboratory results. Anyone who holds it can see which medical data belongs to you."
+        }
+    ],
+    "categories": [
+        {
+            "category": "genetic",
+            "label": "Genetic data",
+            "group": "sensitive",
+            "sensitivity": 10,
+            "records_leaked": 1,
+            "records_total": 1,
+            "incident_ids": [
+                "INC-2024-02",
+                "INC-2025-04"
+            ],
+            "identified": true
+        },
+        {
+            "category": "location",
+            "label": "Location history",
+            "group": "wearable",
+            "sensitivity": 7,
+            "records_leaked": 3,
+            "records_total": 7,
+            "incident_ids": [
+                "INC-2024-03"
+            ],
+            "identified": true
+        },
+        {
+            "category": "diagnoses",
+            "label": "Diagnoses",
+            "group": "clinical",
+            "sensitivity": 6,
+            "records_leaked": 1,
+            "records_total": 1,
+            "incident_ids": [
+                "INC-2025-04"
+            ],
+            "identified": false
+        },
+        {
+            "category": "lab_results",
+            "label": "Laboratory results",
+            "group": "clinical",
+            "sensitivity": 5,
+            "records_leaked": 10,
+            "records_total": 14,
+            "incident_ids": [
+                "INC-2024-02",
+                "INC-2025-04"
+            ],
+            "identified": true
+        },
+        {
+            "category": "medications",
+            "label": "Medications",
+            "group": "clinical",
+            "sensitivity": 5,
+            "records_leaked": 2,
+            "records_total": 3,
+            "incident_ids": [
+                "INC-2025-04"
+            ],
+            "identified": false
+        },
+        {
+            "category": "wearable_heart",
+            "label": "Heart rate & ECG",
+            "group": "wearable",
+            "sensitivity": 5,
+            "records_leaked": 6,
+            "records_total": 15,
+            "incident_ids": [
+                "INC-2024-03"
+            ],
+            "identified": true
+        },
+        {
+            "category": "contact",
+            "label": "Address & contact details",
+            "group": "identity",
+            "sensitivity": 4,
+            "records_leaked": 0,
+            "records_total": 0,
+            "incident_ids": [
+                "INC-2024-02",
+                "INC-2024-03"
+            ],
+            "identified": true
+        },
+        {
+            "category": "name",
+            "label": "Full name",
+            "group": "identity",
+            "sensitivity": 4,
+            "records_leaked": 0,
+            "records_total": 0,
+            "incident_ids": [
+                "INC-2024-02",
+                "INC-2024-03"
+            ],
+            "identified": true
+        },
+        {
+            "category": "region",
+            "label": "Place of residence",
+            "group": "demographic",
+            "sensitivity": 3,
+            "records_leaked": 0,
+            "records_total": 0,
+            "incident_ids": [
+                "INC-2024-02",
+                "INC-2024-03",
+                "INC-2025-04"
+            ],
+            "identified": true
+        },
+        {
+            "category": "wearable_activity",
+            "label": "Activity & sleep",
+            "group": "wearable",
+            "sensitivity": 3,
+            "records_leaked": 6,
+            "records_total": 15,
+            "incident_ids": [
+                "INC-2024-03"
+            ],
+            "identified": true
+        },
+        {
+            "category": "birth_date",
+            "label": "Date of birth",
+            "group": "demographic",
+            "sensitivity": 2,
+            "records_leaked": 0,
+            "records_total": 0,
+            "incident_ids": [
+                "INC-2024-02",
+                "INC-2024-03",
+                "INC-2025-04"
+            ],
+            "identified": true
+        },
+        {
+            "category": "sex",
+            "label": "Sex",
+            "group": "demographic",
+            "sensitivity": 1,
+            "records_leaked": 0,
+            "records_total": 0,
+            "incident_ids": [
+                "INC-2024-02",
+                "INC-2024-03",
+                "INC-2025-04"
+            ],
+            "identified": true
+        }
+    ],
+    "timeline": [
+        {
+            "date": "2024-01-22",
+            "incident_id": "INC-2024-02",
+            "title": "LabNord Diagnostics exposed storage bucket",
+            "exposure_after": 72,
+            "level_after": "high",
+            "new_categories": [
+                "name",
+                "contact",
+                "region",
+                "birth_date",
+                "sex",
+                "lab_results",
+                "genetic"
+            ]
+        },
+        {
+            "date": "2024-08-09",
+            "incident_id": "INC-2024-03",
+            "title": "FitBand Cloud credential-stuffing attack",
+            "exposure_after": 90,
+            "level_after": "critical",
+            "new_categories": [
+                "wearable_activity",
+                "wearable_heart",
+                "location"
+            ]
+        },
+        {
+            "date": "2025-02-18",
+            "incident_id": "INC-2025-04",
+            "title": "DIAB-NET registry export leak",
+            "exposure_after": 96,
+            "level_after": "critical",
+            "new_categories": [
+                "diagnoses",
+                "medications"
+            ]
+        }
+    ],
+    "linkage": [
+        {
+            "incident_id": "INC-2025-04",
+            "title": "DIAB-NET registry export leak",
+            "status": "linkable",
+            "crowd_size": 1,
+            "bits": 51.4,
+            "shared_categories": [
+                "birth_date",
+                "sex",
+                "region",
+                "lab_results",
+                "genetic"
+            ],
+            "linked_with": [
+                {
+                    "id": "INC-2024-02",
+                    "title": "LabNord Diagnostics exposed storage bucket",
+                    "date": "2024-01-22"
+                },
+                {
+                    "id": "INC-2024-03",
+                    "title": "FitBand Cloud credential-stuffing attack",
+                    "date": "2024-08-09"
+                }
+            ],
+            "text": "The pseudonymised file shares date of birth, sex, place of residence, laboratory results and genetic data with leaks that contain your name. Only about 1 person fits that combination, so the pseudonym can very probably be attributed to you."
+        }
+    ],
+    "insights": [
+        {
+            "id": "identity_plus_clinical",
+            "title": "Your identity is tied to your medical data",
+            "text": "Leaks that contain your name also hold your laboratory results and genetic data. Anyone with these files can read your medical history with your name on it.",
+            "severity": "high",
+            "incidents": [
+                {
+                    "id": "INC-2024-02",
+                    "title": "LabNord Diagnostics exposed storage bucket",
+                    "date": "2024-01-22"
+                }
+            ],
+            "categories": [
+                "lab_results",
+                "genetic"
+            ]
+        },
+        {
+            "id": "genetic_permanent",
+            "title": "Your genetic data is exposed - permanently",
+            "text": "A genome cannot be changed. It also reveals information about your parents, siblings and children.",
+            "severity": "high",
+            "incidents": [
+                {
+                    "id": "INC-2024-02",
+                    "title": "LabNord Diagnostics exposed storage bucket",
+                    "date": "2024-01-22"
+                },
+                {
+                    "id": "INC-2025-04",
+                    "title": "DIAB-NET registry export leak",
+                    "date": "2025-02-18"
+                }
+            ],
+            "categories": [
+                "genetic"
+            ]
+        },
+        {
+            "id": "location_stalking",
+            "title": "Your movement history is exposed",
+            "text": "GPS tracks reveal your home, workplace and routines. Combined with your address this is a stalking and burglary risk.",
+            "severity": "medium",
+            "incidents": [
+                {
+                    "id": "INC-2024-03",
+                    "title": "FitBand Cloud credential-stuffing attack",
+                    "date": "2024-08-09"
+                }
+            ],
+            "categories": [
+                "location"
+            ]
+        },
+        {
+            "id": "accumulation",
+            "title": "Leaks accumulate",
+            "text": "Your data appears in 3 separate leaks. Combining them gives an attacker a far fuller picture than any single leak.",
+            "severity": "medium",
+            "incidents": [
+                {
+                    "id": "INC-2024-02",
+                    "title": "LabNord Diagnostics exposed storage bucket",
+                    "date": "2024-01-22"
+                },
+                {
+                    "id": "INC-2024-03",
+                    "title": "FitBand Cloud credential-stuffing attack",
+                    "date": "2024-08-09"
+                },
+                {
+                    "id": "INC-2025-04",
+                    "title": "DIAB-NET registry export leak",
+                    "date": "2025-02-18"
+                }
+            ],
+            "categories": [
+                "name",
+                "contact",
+                "region",
+                "birth_date"
+            ]
+        },
+        {
+            "id": "repeat_exposure",
+            "title": "Same data leaked more than once",
+            "text": "Your laboratory results and genetic data appear in more than one leak, so deleting one copy would not help.",
+            "severity": "low",
+            "incidents": [
+                {
+                    "id": "INC-2024-02",
+                    "title": "LabNord Diagnostics exposed storage bucket",
+                    "date": "2024-01-22"
+                },
+                {
+                    "id": "INC-2025-04",
+                    "title": "DIAB-NET registry export leak",
+                    "date": "2025-02-18"
+                }
+            ],
+            "categories": [
+                "lab_results",
+                "genetic"
+            ]
+        }
+    ],
+    "actions": [
+        {
+            "id": "wearable_password",
+            "title": "Change your wearable-account password and enable 2-factor login",
+            "text": "Credential-stuffing attacks reuse passwords. Use a unique password and delete location history you do not need.",
+            "priority": 1
+        },
+        {
+            "id": "genetic_counselling",
+            "title": "Talk to a genetic counsellor",
+            "text": "Your genetic data is exposed. A counsellor can explain what it reveals about you and your family.",
+            "priority": 2
+        },
+        {
+            "id": "location_safety",
+            "title": "Review your personal-safety exposure",
+            "text": "Check who might know your home address and routines, and tell people close to you.",
+            "priority": 2
+        },
+        {
+            "id": "gdpr_rights",
+            "title": "Exercise your data-protection rights",
+            "text": "Ask FitBand Cloud, LabNord Diagnostics for a copy of your data and for details of the incident (GDPR Art. 15). You may also be entitled to compensation (Art. 82).",
+            "priority": 2
+        },
+        {
+            "id": "research_check",
+            "title": "Check the risk before joining research",
+            "text": "Because of these leaks, sharing even pseudonymised data can be riskier for you than for others. The MedLeakCheck Record app evaluates this for every study.",
+            "priority": 2
+        },
+        {
+            "id": "monitor",
+            "title": "Keep leak alerts switched on",
+            "text": "We will tell you when new leaks affect you.",
+            "priority": 3
+        }
+    ]
+}

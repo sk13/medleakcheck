@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.angular/
+.npm-cache/
+__pycache__/
+*.pyc
+.pytest_cache/
+backend/data/
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/dist/*.apk

@@ -1,0 +1,173 @@
+<div class="container page">
+  @if (loading()) {
+    <div class="stack" aria-busy="true" aria-label="Loading results">
+      <div class="skeleton" style="height: 220px"></div>
+      <div class="grid cols-4"><div class="skeleton" style="height: 90px"></div><div class="skeleton" style="height: 90px"></div><div class="skeleton" style="height: 90px"></div><div class="skeleton" style="height: 90px"></div></div>
+      <div class="skeleton" style="height: 320px"></div>
+    </div>
+  } @else if (error()) {
+    <div class="callout lv-critical" role="alert"><span class="ico">⚠️</span><div><strong>Could not load your results.</strong><br />{{ error() }}<br /><button class="btn btn-sm" style="margin-top: 8px" (click)="load()">Try again</button></div></div>
+  } @else if (report(); as r) {
+
+    <!-- ===== summary ===== -->
+    <section class="summary card" [class]="'lv-' + r.level">
+      <div class="g"><ms-risk-gauge [value]="r.exposure_index" [level]="r.level" [width]="250" [caption]="r.totals.incidents ? 'Exposure: ' + (r.level === 'critical' ? 'very high' : r.level) : 'No known leaks'" /></div>
+      <div class="stack t">
+        <p class="eyebrow">{{ r.patient.name }} · {{ r.patient.insurance_id }} · checked {{ dateTime(r.generated_at) }}</p>
+        <h1 class="h1">{{ r.headline }}</h1>
+        @if (r.totals.incidents) {
+          <p class="lead">{{ sentence() }}</p>
+          <div class="row no-print">
+            <button class="btn btn-primary" (click)="scrollTo('actions')">What should I do? ({{ openActions() }} open)</button>
+            <button class="btn" (click)="scrollTo('leaks')">See the leaks</button>
+            <button class="btn btn-ghost" (click)="print()">🖨 Print / save as PDF</button>
+          </div>
+        } @else {
+          <p class="lead">None of the leaks in our catalogue contains your data. We keep watching: new leaks are matched against your record automatically.</p>
+          <div class="row no-print"><a class="btn" routerLink="/incidents">Browse the leak catalogue</a><button class="btn btn-ghost" (click)="scrollTo('actions')">Stay protected</button></div>
+        }
+      </div>
+    </section>
+
+    @if (r.totals.incidents) {
+      <div class="grid cols-4 tiles">
+        <div class="card tight tile"><span class="n">{{ r.totals.incidents }}</span><span class="l">known leaks</span><span class="xs muted">first {{ date(r.totals.first_leak) }} · latest {{ date(r.totals.latest_leak) }}</span></div>
+        <div class="card tight tile"><span class="n">{{ r.totals.categories }}</span><span class="l">kinds of data exposed</span><span class="xs muted">e.g. {{ r.categories.slice(0, 2).map(c => c.label.toLowerCase()).join(', ') }}</span></div>
+        <div class="card tight tile"><span class="n">{{ r.totals.records_leaked }}<small>/{{ r.totals.records_total }}</small></span><span class="l">record entries leaked</span><div class="bar" [class]="'lv-' + r.level"><span [style.width.%]="totalCover()"></span></div></div>
+        <div class="card tight tile" [class]="linkable().length ? 'lv-critical' : ''"><span class="n" [class.crit]="linkable().length">{{ linkable().length }}</span><span class="l">pseudonymised leak{{ linkable().length === 1 ? '' : 's' }} traceable to you</span><span class="xs muted">{{ r.totals.pseudonymised_incidents }} pseudonymised in total</span></div>
+      </div>
+
+      @if (linkable().length) {
+        <div class="callout lv-critical alert" role="alert">
+          <span class="ico">🔗</span>
+          <div><strong>A "pseudonymised" file can be traced back to you.</strong> {{ linkable()[0].text }}
+            <button class="btn btn-sm" style="margin-left: 8px" (click)="scrollTo('combined')">Why?</button></div>
+        </div>
+      }
+
+      <nav class="subnav no-print" aria-label="Sections">
+        @for (s of sections; track s.id) { <button (click)="scrollTo(s.id)">{{ s.label }}</button> }
+      </nav>
+
+      <!-- ===== timeline ===== -->
+      <section class="section" id="timeline">
+        <div class="head"><h2 class="h2">How your exposure accumulated</h2>
+          <p>Each numbered dot is a leak you are part of. The line is your exposure index right after it. It never falls: leaked data cannot be taken back.</p></div>
+        <div class="card"><ms-timeline-chart [points]="r.timeline" [end]="r.generated_at" (pick)="openIncident($event)" /></div>
+      </section>
+
+      <!-- ===== leaks ===== -->
+      <section class="section" id="leaks">
+        <div class="head"><h2 class="h2">The leaks ({{ r.incidents.length }})</h2><p>Most recent first. "Named" means the file contains your name next to the medical data.</p></div>
+        <div class="stack">
+          @for (ei of r.incidents; track ei.incident.id) {
+            <article class="card inc" [id]="'inc-' + ei.incident.id" [class]="ei.role === 'identified' ? 'lv-critical' : 'lv-moderate'" [class.hl]="highlight() === ei.incident.id">
+              <header class="row spread">
+                <div class="row"><span class="kind" aria-hidden="true">{{ icon(ei.incident.source.kind) }}</span>
+                  <div><div class="small muted">{{ ei.incident.source.name }} · {{ ei.incident.source.kind_label }}</div>
+                    <div class="small muted">Discovered {{ date(ei.incident.discovered_date) }} · {{ ei.incident.type_label }}</div></div></div>
+                <div class="row"><ms-ident-badge [role]="ei.role" />
+                  <div class="impact" [class]="'lv-' + levelOf(ei.impact)" title="How serious this leak is for you"><span class="xs muted">Impact</span><b>{{ ei.impact }}</b>
+                    <div class="bar"><span [style.width.%]="ei.impact"></span></div></div></div>
+              </header>
+              <h3 class="h3 ti">{{ ei.incident.title }}</h3>
+
+              <div class="cols">
+                <div>
+                  <p class="eyebrow">Identity details in the file</p>
+                  <div class="chips">@for (i of ei.identifiers; track i.category) { <span class="chip">{{ i.label }}@if (idDetail(i)) { <small>{{ idDetail(i) }}</small> }</span> } @empty { <span class="muted small">none</span> }</div>
+                </div>
+                <div>
+                  <p class="eyebrow">Your medical data in the file</p>
+                  <div class="chips">@for (c of ei.categories; track c.category) { <ms-cat-chip [label]="c.label" [sensitivity]="c.sensitivity" [extra]="c.records_leaked + '/' + c.records_total" /> } @empty { <span class="muted small">No individual records listed, identity details only.</span> }</div>
+                </div>
+              </div>
+              <div class="callout meaning"><span class="ico">💡</span><div><strong>What this means for you.</strong> {{ ei.meaning }}</div></div>
+              <details class="about">
+                <summary>About the incident</summary>
+                <p>{{ ei.incident.description }}</p>
+                <p class="small muted">Breach on {{ date(ei.incident.breach_date) }} · {{ ei.incident.published_on }} · reported {{ num(ei.incident.reported_total) }} people affected · status {{ ei.incident.status }}</p>
+                <a class="small" [routerLink]="['/incidents', ei.incident.id]">Public incident page →</a>
+              </details>
+            </article>
+          }
+        </div>
+      </section>
+
+      <!-- ===== data map ===== -->
+      <section class="section" id="datamap">
+        <div class="head"><h2 class="h2">Data map: what is out there</h2>
+          <p>All kinds of your data that appear in at least one leak, across all incidents. The bar shows how much of your record of that kind leaked.</p></div>
+        <div class="card flat legend row"><span class="xs muted">Sensitivity:</span>
+          <ms-cat-chip label="low" [sensitivity]="2" [small]="true" /><ms-cat-chip label="medium" [sensitivity]="5" [small]="true" /><ms-cat-chip label="high" [sensitivity]="7" [small]="true" /><ms-cat-chip label="highest" [sensitivity]="10" [small]="true" /></div>
+        <div class="stack" style="margin-top: 12px">
+          @for (g of groups(); track g.id) {
+            <div class="table-wrap"><table class="table dm">
+              <thead><tr><th>{{ g.label }}</th><th class="hide-sm">Leaked share</th><th>Seen in</th><th>Named?</th></tr></thead>
+              <tbody>
+                @for (c of g.items; track c.category) {
+                  <tr>
+                    <td><ms-cat-chip [label]="c.label" [sensitivity]="c.sensitivity" /></td>
+                    <td class="hide-sm" style="min-width: 170px">
+                      @if (c.records_total) { <div class="bar" [class]="'lv-' + levelOf(cover(c))"><span [style.width.%]="cover(c)"></span></div><span class="xs muted">{{ c.records_leaked }} of {{ c.records_total }} entries</span> }
+                      @else { <span class="xs muted">identity detail</span> }
+                    </td>
+                    <td><div class="chips">@for (id of c.incident_ids; track id) { <button class="chip sm lk" (click)="openIncident(id)" [title]="incTitle(id)">{{ id }}</button> }</div></td>
+                    <td>{{ c.identified ? '👤 yes' : '🎭 no' }}</td>
+                  </tr>
+                }
+              </tbody></table></div>
+          }
+        </div>
+      </section>
+
+      <!-- ===== combined ===== -->
+      <section class="section" id="combined">
+        <div class="head"><h2 class="h2">Combined risks</h2><p>Single leaks are bad. Combinations of leaks and what they let an attacker do are often worse.</p></div>
+        @for (l of r.linkage; track l.incident_id) {
+          <div class="card link" [class]="'lv-' + statusLevel(l.status)">
+            <div class="row spread"><strong>🔗 {{ l.title }}</strong><span class="chip lv" [class]="'lv-' + statusLevel(l.status)">{{ statusLabel(l.status) }}</span></div>
+            <p>{{ l.text }}</p>
+            <div class="row small"><span class="muted">Fits the attacker's combined profile:</span><strong>{{ crowd(l.crowd_size) }}</strong>
+              @if (l.shared_categories.length) { <span class="muted">· shared details:</span> <span class="chips">@for (c of l.shared_categories; track c) { <span class="chip sm">{{ c.replace('_', ' ') }}</span> }</span> }</div>
+            @if (l.linked_with.length) { <div class="small muted">Matched with: @for (w of l.linked_with; track w.id) { <button class="chip sm lk" (click)="openIncident(w.id)">{{ w.title }}</button> }</div> }
+          </div>
+        } @empty { <p class="muted small">No pseudonymised leaks involve you.</p> }
+
+        <div class="grid cols-2" style="margin-top: 14px">
+          @for (i of r.insights; track i.id) {
+            <article class="card tight insight" [class]="'lv-' + sevLevel(i.severity)">
+              <div class="row nowrap"><span class="ico" aria-hidden="true">{{ sevIcon(i.severity) }}</span><strong>{{ i.title }}</strong></div>
+              <p class="small">{{ i.text }}</p>
+              @if (i.incidents.length) { <div class="chips">@for (w of i.incidents.slice(0, 3); track w.id) { <button class="chip sm lk" (click)="openIncident(w.id)" [title]="w.title">{{ w.id }}</button> }</div> }
+            </article>
+          }
+        </div>
+      </section>
+    }
+
+    <!-- ===== actions ===== -->
+    <section class="section" id="actions">
+      <div class="head"><h2 class="h2">{{ r.totals.incidents ? 'What you can do' : 'Stay protected' }}</h2><p>Tick things off as you go. Your progress stays in this browser tab only.</p></div>
+      <div class="stack">
+        @for (g of actionGroups(); track g.p) {
+          <div class="card">
+            <h3 class="h3 grp" [class]="'p' + g.p">{{ g.name }}</h3>
+            <ul class="actions">
+              @for (a of g.items; track a.id) {
+                <li [class.done]="isDone(a)">
+                  <label class="check"><input type="checkbox" [checked]="isDone(a)" (change)="toggle(a)" /><span><strong>{{ a.title }}</strong><br /><span class="muted small">{{ a.text }}</span></span></label>
+                </li>
+              }
+            </ul>
+          </div>
+        }
+      </div>
+      <div class="card research">
+        <div><h3 class="h3">Thinking about taking part in medical research?</h3>
+          <p class="muted">The <strong>MedLeakCheck Record</strong> app combines the data a study asks for with what has leaked about you and shows the risk <em>before</em> you consent. This matters: a request that is harmless for most people can be risky for you.</p></div>
+        <a class="btn" routerLink="/how-it-works">How the risk is computed →</a>
+      </div>
+    </section>
+  }
+</div>

@@ -1,0 +1,1126 @@
+[
+    {
+        "id": "STUDY-DIAB",
+        "title": "DIAB-NET: Long-term outcomes in diabetes",
+        "short_title": "DIAB-NET",
+        "institution": "Lindenberg University Hospital",
+        "principal_investigator": "Prof. Dr. Mira Lindqvist",
+        "summary": "Find out which therapies keep blood sugar stable for decades and prevent complications.",
+        "purpose": "Compare treatment strategies across 20,000 people with diabetes over 10 years to personalise future therapy.",
+        "duration_months": 120,
+        "retention_years": 15,
+        "participants_target": 20000,
+        "pseudonymisation": "Trusted third party replaces your identity with a random study code; the research team never sees your name.",
+        "safeguards": [
+            "Data processed in a secure analysis environment (no download)",
+            "Only EU-based researchers",
+            "Yearly external privacy audit"
+        ],
+        "third_party_sharing": "Aggregated, de-identified results may be shared with a pharmaceutical partner.",
+        "legal_basis": "Explicit consent (GDPR Art. 9(2)(a))",
+        "ethics_approval": "Ethics committee Lindenberg, vote 2025/114",
+        "exposure_likelihood": "medium",
+        "requested": [
+            {
+                "category": "birth_date",
+                "label": "Date of birth",
+                "group": "demographic",
+                "sensitivity": 2,
+                "required": true,
+                "default_level": "year",
+                "allowed_levels": [
+                    {
+                        "id": "month",
+                        "label": "Month and year",
+                        "bits": 10.1,
+                        "sens_factor": 0.8
+                    },
+                    {
+                        "id": "year",
+                        "label": "Year only",
+                        "bits": 6.5,
+                        "sens_factor": 0.5
+                    }
+                ],
+                "reason": "Age is needed to compare outcomes between age groups."
+            },
+            {
+                "category": "sex",
+                "label": "Sex",
+                "group": "demographic",
+                "sensitivity": 1,
+                "required": true,
+                "default_level": "full",
+                "allowed_levels": [
+                    {
+                        "id": "full",
+                        "label": "Sex",
+                        "bits": 1.0,
+                        "sens_factor": 1.0
+                    }
+                ],
+                "reason": "Treatment response differs between sexes."
+            },
+            {
+                "category": "region",
+                "label": "Place of residence",
+                "group": "demographic",
+                "sensitivity": 3,
+                "required": true,
+                "default_level": "postal3",
+                "allowed_levels": [
+                    {
+                        "id": "postal3",
+                        "label": "First 3 digits of postcode",
+                        "bits": 9.6,
+                        "sens_factor": 0.7
+                    },
+                    {
+                        "id": "state",
+                        "label": "Federal state only",
+                        "bits": 4.0,
+                        "sens_factor": 0.3
+                    }
+                ],
+                "reason": "Regional differences in care quality."
+            },
+            {
+                "category": "diagnoses",
+                "label": "Diagnoses",
+                "group": "clinical",
+                "sensitivity": 6,
+                "required": true,
+                "default_level": "icd_full",
+                "allowed_levels": [
+                    {
+                        "id": "icd_full",
+                        "label": "Full ICD-10 codes",
+                        "bits": 10.0,
+                        "sens_factor": 1.0
+                    },
+                    {
+                        "id": "icd_chapter",
+                        "label": "ICD-10 chapter only",
+                        "bits": 3.5,
+                        "sens_factor": 0.5
+                    }
+                ],
+                "reason": "Diabetes type and complications."
+            },
+            {
+                "category": "lab_results",
+                "label": "Laboratory results",
+                "group": "clinical",
+                "sensitivity": 5,
+                "required": true,
+                "default_level": "full",
+                "allowed_levels": [
+                    {
+                        "id": "full",
+                        "label": "All values over time",
+                        "bits": 12.0,
+                        "sens_factor": 1.0
+                    },
+                    {
+                        "id": "summary",
+                        "label": "Averages per test",
+                        "bits": 5.0,
+                        "sens_factor": 0.5
+                    }
+                ],
+                "reason": "HbA1c and glucose trends are the main outcome."
+            },
+            {
+                "category": "medications",
+                "label": "Medications",
+                "group": "clinical",
+                "sensitivity": 5,
+                "required": true,
+                "default_level": "full",
+                "allowed_levels": [
+                    {
+                        "id": "full",
+                        "label": "Drug names & dosage",
+                        "bits": 8.0,
+                        "sens_factor": 1.0
+                    },
+                    {
+                        "id": "class",
+                        "label": "Drug classes only",
+                        "bits": 3.5,
+                        "sens_factor": 0.5
+                    }
+                ],
+                "reason": "Which therapy was used."
+            },
+            {
+                "category": "wearable_activity",
+                "label": "Activity & sleep",
+                "group": "wearable",
+                "sensitivity": 3,
+                "required": false,
+                "default_level": "daily",
+                "allowed_levels": [
+                    {
+                        "id": "full",
+                        "label": "Minute-level data",
+                        "bits": 12.0,
+                        "sens_factor": 1.0
+                    },
+                    {
+                        "id": "daily",
+                        "label": "Daily totals",
+                        "bits": 6.0,
+                        "sens_factor": 0.6
+                    }
+                ],
+                "reason": "Physical activity influences blood sugar."
+            },
+            {
+                "category": "lifestyle",
+                "label": "Lifestyle questionnaires",
+                "group": "administrative",
+                "sensitivity": 4,
+                "required": false,
+                "default_level": "full",
+                "allowed_levels": [
+                    {
+                        "id": "full",
+                        "label": "Questionnaire answers",
+                        "bits": 4.0,
+                        "sens_factor": 1.0
+                    }
+                ],
+                "reason": "Smoking, alcohol and diet questionnaire."
+            },
+            {
+                "category": "genetic",
+                "label": "Genetic data",
+                "group": "sensitive",
+                "sensitivity": 10,
+                "required": false,
+                "default_level": "panel",
+                "allowed_levels": [
+                    {
+                        "id": "panel",
+                        "label": "Selected markers",
+                        "bits": 30.0,
+                        "sens_factor": 0.7
+                    }
+                ],
+                "reason": "Optional: markers associated with diabetes risk."
+            }
+        ],
+        "tags": [
+            "diabetes",
+            "long-term",
+            "registry"
+        ]
+    },
+    {
+        "id": "STUDY-SLEEP",
+        "title": "SleepWell: Sleep and heart health",
+        "short_title": "SleepWell",
+        "institution": "Institute for Sleep & Cardiovascular Research",
+        "principal_investigator": "Dr. Jonas Albrecht",
+        "summary": "Does poor sleep damage the heart? We analyse wearable data of volunteers.",
+        "purpose": "Link nightly sleep patterns and heart-rate data to cardiovascular events over 5 years.",
+        "duration_months": 60,
+        "retention_years": 10,
+        "participants_target": 8000,
+        "pseudonymisation": "Study code assigned by the institute; wearable vendor IDs are removed.",
+        "safeguards": [
+            "Encrypted storage",
+            "Access limited to 6 named researchers"
+        ],
+        "third_party_sharing": null,
+        "legal_basis": "Explicit consent (GDPR Art. 9(2)(a))",
+        "ethics_approval": "Ethics committee S\u00fcd, vote 2026/031",
+        "exposure_likelihood": "medium",
+        "requested": [
+            {
+                "category": "birth_date",
+                "label": "Date of birth",
+                "group": "demographic",
+                "sensitivity": 2,
+                "required": true,
+                "default_level": "year",
+                "allowed_levels": [
+                    {
+                        "id": "month",
+                        "label": "Month and year",
+                        "bits": 10.1,
+                        "sens_factor": 0.8
+                    },
+                    {
+                        "id": "year",
+                        "label": "Year only",
+                        "bits": 6.5,
+                        "sens_factor": 0.5
+                    }
+                ],
+                "reason": "Age group."
+            },
+            {
+                "category": "sex",
+                "label": "Sex",
+                "group": "demographic",
+                "sensitivity": 1,
+                "required": true,
+                "default_level": "full",
+                "allowed_levels": [
+                    {
+                        "id": "full",
+                        "label": "Sex",
+                        "bits": 1.0,
+                        "sens_factor": 1.0
+                    }
+                ],
+                "reason": "Sex differences in sleep."
+            },
+            {
+                "category": "wearable_activity",
+                "label": "Activity & sleep",
+                "group": "wearable",
+                "sensitivity": 3,
+                "required": true,
+                "default_level": "daily",
+                "allowed_levels": [
+                    {
+                        "id": "full",
+                        "label": "Minute-level data",
+                        "bits": 12.0,
+                        "sens_factor": 1.0
+                    },
+                    {
+                        "id": "daily",
+                        "label": "Daily totals",
+                        "bits": 6.0,
+                        "sens_factor": 0.6
+                    }
+                ],
+                "reason": "Sleep duration and activity."
+            },
+            {
+                "category": "wearable_heart",
+                "label": "Heart rate & ECG",
+                "group": "wearable",
+                "sensitivity": 5,
+                "required": true,
+                "default_level": "hr_daily",
+                "allowed_levels": [
+                    {
+                        "id": "ecg",
+                        "label": "Heart rate + ECG waveforms",
+                        "bits": 20.0,
+                        "sens_factor": 1.0
+                    },
+                    {
+                        "id": "hr_daily",
+                        "label": "Daily resting heart rate",
+                        "bits": 6.0,
+                        "sens_factor": 0.4
+                    }
+                ],
+                "reason": "Resting heart rate; ECG waveforms improve arrhythmia detection."
+            },
+            {
+                "category": "vitals",
+                "label": "Vital signs",
+                "group": "clinical",
+                "sensitivity": 3,
+                "required": false,
+                "default_level": "summary",
+                "allowed_levels": [
+                    {
+                        "id": "full",
+                        "label": "All measurements",
+                        "bits": 6.0,
+                        "sens_factor": 1.0
+                    },
+                    {
+                        "id": "summary",
+                        "label": "Averages",
+                        "bits": 3.0,
+                        "sens_factor": 0.5
+                    }
+                ],
+                "reason": "Blood pressure and weight."
+            },
+            {
+                "category": "diagnoses",
+                "label": "Diagnoses",
+                "group": "clinical",
+                "sensitivity": 6,
+                "required": false,
+                "default_level": "icd_chapter",
+                "allowed_levels": [
+                    {
+                        "id": "icd_full",
+                        "label": "Full ICD-10 codes",
+                        "bits": 10.0,
+                        "sens_factor": 1.0
+                    },
+                    {
+                        "id": "icd_chapter",
+                        "label": "ICD-10 chapter only",
+                        "bits": 3.5,
+                        "sens_factor": 0.5
+                    }
+                ],
+                "reason": "Pre-existing heart conditions."
+            },
+            {
+                "category": "location",
+                "label": "Location history",
+                "group": "wearable",
+                "sensitivity": 7,
+                "required": false,
+                "default_level": "coarse",
+                "allowed_levels": [
+                    {
+                        "id": "full",
+                        "label": "Precise GPS tracks",
+                        "bits": 24.0,
+                        "sens_factor": 1.0
+                    },
+                    {
+                        "id": "coarse",
+                        "label": "Region level",
+                        "bits": 6.0,
+                        "sens_factor": 0.4
+                    }
+                ],
+                "reason": "Optional: environment (noise, air quality) at your place of residence."
+            }
+        ],
+        "tags": [
+            "wearables",
+            "heart",
+            "sleep"
+        ]
+    },
+    {
+        "id": "STUDY-PSY",
+        "title": "PsyNet: Mental health in primary care",
+        "short_title": "PsyNet",
+        "institution": "Center for Mental Health Services Research",
+        "principal_investigator": "Prof. Dr. Elif Kaya",
+        "summary": "How can family doctors recognise depression and anxiety earlier?",
+        "purpose": "Analyse the pathway from first symptoms to treatment to improve early detection in GP practices.",
+        "duration_months": 36,
+        "retention_years": 10,
+        "participants_target": 5000,
+        "pseudonymisation": "Pseudonymised by the study centre; free text is manually scrubbed of names.",
+        "safeguards": [
+            "Secure analysis environment",
+            "Free text reviewed by a data-protection officer"
+        ],
+        "third_party_sharing": "Pseudonymised data may be shared with partner universities in the EU.",
+        "legal_basis": "Explicit consent (GDPR Art. 9(2)(a))",
+        "ethics_approval": "Ethics committee Mitte, vote 2025/207",
+        "exposure_likelihood": "medium",
+        "requested": [
+            {
+                "category": "birth_date",
+                "label": "Date of birth",
+                "group": "demographic",
+                "sensitivity": 2,
+                "required": true,
+                "default_level": "year",
+                "allowed_levels": [
+                    {
+                        "id": "month",
+                        "label": "Month and year",
+                        "bits": 10.1,
+                        "sens_factor": 0.8
+                    },
+                    {
+                        "id": "year",
+                        "label": "Year only",
+                        "bits": 6.5,
+                        "sens_factor": 0.5
+                    }
+                ],
+                "reason": "Age."
+            },
+            {
+                "category": "sex",
+                "label": "Sex",
+                "group": "demographic",
+                "sensitivity": 1,
+                "required": true,
+                "default_level": "full",
+                "allowed_levels": [
+                    {
+                        "id": "full",
+                        "label": "Sex",
+                        "bits": 1.0,
+                        "sens_factor": 1.0
+                    }
+                ],
+                "reason": "Prevalence differs by sex."
+            },
+            {
+                "category": "region",
+                "label": "Place of residence",
+                "group": "demographic",
+                "sensitivity": 3,
+                "required": true,
+                "default_level": "state",
+                "allowed_levels": [
+                    {
+                        "id": "postal3",
+                        "label": "First 3 digits of postcode",
+                        "bits": 9.6,
+                        "sens_factor": 0.7
+                    },
+                    {
+                        "id": "state",
+                        "label": "Federal state only",
+                        "bits": 4.0,
+                        "sens_factor": 0.3
+                    }
+                ],
+                "reason": "Urban vs. rural access to care."
+            },
+            {
+                "category": "mental_health",
+                "label": "Mental health",
+                "group": "sensitive",
+                "sensitivity": 9,
+                "required": true,
+                "default_level": "full",
+                "allowed_levels": [
+                    {
+                        "id": "full",
+                        "label": "Diagnoses & notes",
+                        "bits": 9.0,
+                        "sens_factor": 1.0
+                    },
+                    {
+                        "id": "summary",
+                        "label": "Category only",
+                        "bits": 3.5,
+                        "sens_factor": 0.5
+                    }
+                ],
+                "reason": "Diagnoses and therapy course."
+            },
+            {
+                "category": "medications",
+                "label": "Medications",
+                "group": "clinical",
+                "sensitivity": 5,
+                "required": true,
+                "default_level": "class",
+                "allowed_levels": [
+                    {
+                        "id": "full",
+                        "label": "Drug names & dosage",
+                        "bits": 8.0,
+                        "sens_factor": 1.0
+                    },
+                    {
+                        "id": "class",
+                        "label": "Drug classes only",
+                        "bits": 3.5,
+                        "sens_factor": 0.5
+                    }
+                ],
+                "reason": "Treatment type."
+            },
+            {
+                "category": "diagnoses",
+                "label": "Diagnoses",
+                "group": "clinical",
+                "sensitivity": 6,
+                "required": false,
+                "default_level": "icd_chapter",
+                "allowed_levels": [
+                    {
+                        "id": "icd_full",
+                        "label": "Full ICD-10 codes",
+                        "bits": 10.0,
+                        "sens_factor": 1.0
+                    },
+                    {
+                        "id": "icd_chapter",
+                        "label": "ICD-10 chapter only",
+                        "bits": 3.5,
+                        "sens_factor": 0.5
+                    }
+                ],
+                "reason": "Co-existing conditions."
+            },
+            {
+                "category": "lifestyle",
+                "label": "Lifestyle questionnaires",
+                "group": "administrative",
+                "sensitivity": 4,
+                "required": false,
+                "default_level": "full",
+                "allowed_levels": [
+                    {
+                        "id": "full",
+                        "label": "Questionnaire answers",
+                        "bits": 4.0,
+                        "sens_factor": 1.0
+                    }
+                ],
+                "reason": "Lifestyle factors."
+            },
+            {
+                "category": "documents",
+                "label": "Doctor's letters & notes",
+                "group": "clinical",
+                "sensitivity": 8,
+                "required": false,
+                "default_level": "full",
+                "allowed_levels": [
+                    {
+                        "id": "full",
+                        "label": "Full text",
+                        "bits": 16.0,
+                        "sens_factor": 1.0
+                    }
+                ],
+                "reason": "Optional: doctor's letters for text analysis."
+            }
+        ],
+        "tags": [
+            "mental health",
+            "primary care"
+        ]
+    },
+    {
+        "id": "STUDY-GENOME",
+        "title": "GenomeNorth: Population genomics",
+        "short_title": "GenomeNorth",
+        "institution": "GenomeNorth Consortium",
+        "principal_investigator": "Prof. Dr. Henrik Sander",
+        "summary": "Build a reference genome map of northern Germany to discover disease-related variants.",
+        "purpose": "Sequence 100,000 volunteers and link variants to health records; data is reused for future studies.",
+        "duration_months": 240,
+        "retention_years": 30,
+        "participants_target": 100000,
+        "pseudonymisation": "Genomes cannot be made fully anonymous; coded with a study ID, stored separately from health data.",
+        "safeguards": [
+            "Controlled-access database",
+            "Data-access committee reviews each request"
+        ],
+        "third_party_sharing": "Approved academic and industry partners worldwide may apply for access.",
+        "legal_basis": "Explicit consent (GDPR Art. 9(2)(a))",
+        "ethics_approval": "Ethics committee Nord, vote 2026/012",
+        "exposure_likelihood": "high",
+        "requested": [
+            {
+                "category": "birth_date",
+                "label": "Date of birth",
+                "group": "demographic",
+                "sensitivity": 2,
+                "required": true,
+                "default_level": "month",
+                "allowed_levels": [
+                    {
+                        "id": "month",
+                        "label": "Month and year",
+                        "bits": 10.1,
+                        "sens_factor": 0.8
+                    },
+                    {
+                        "id": "year",
+                        "label": "Year only",
+                        "bits": 6.5,
+                        "sens_factor": 0.5
+                    }
+                ],
+                "reason": "Age."
+            },
+            {
+                "category": "sex",
+                "label": "Sex",
+                "group": "demographic",
+                "sensitivity": 1,
+                "required": true,
+                "default_level": "full",
+                "allowed_levels": [
+                    {
+                        "id": "full",
+                        "label": "Sex",
+                        "bits": 1.0,
+                        "sens_factor": 1.0
+                    }
+                ],
+                "reason": "Sex chromosomes and sex-specific effects."
+            },
+            {
+                "category": "region",
+                "label": "Place of residence",
+                "group": "demographic",
+                "sensitivity": 3,
+                "required": true,
+                "default_level": "postal3",
+                "allowed_levels": [
+                    {
+                        "id": "postal3",
+                        "label": "First 3 digits of postcode",
+                        "bits": 9.6,
+                        "sens_factor": 0.7
+                    },
+                    {
+                        "id": "state",
+                        "label": "Federal state only",
+                        "bits": 4.0,
+                        "sens_factor": 0.3
+                    }
+                ],
+                "reason": "Ancestry and regional variation."
+            },
+            {
+                "category": "genetic",
+                "label": "Genetic data",
+                "group": "sensitive",
+                "sensitivity": 10,
+                "required": true,
+                "default_level": "genome",
+                "allowed_levels": [
+                    {
+                        "id": "genome",
+                        "label": "Whole genome",
+                        "bits": 60.0,
+                        "sens_factor": 1.0
+                    },
+                    {
+                        "id": "panel",
+                        "label": "Selected markers",
+                        "bits": 30.0,
+                        "sens_factor": 0.7
+                    }
+                ],
+                "reason": "Sequencing of your genome."
+            },
+            {
+                "category": "diagnoses",
+                "label": "Diagnoses",
+                "group": "clinical",
+                "sensitivity": 6,
+                "required": true,
+                "default_level": "icd_full",
+                "allowed_levels": [
+                    {
+                        "id": "icd_full",
+                        "label": "Full ICD-10 codes",
+                        "bits": 10.0,
+                        "sens_factor": 1.0
+                    },
+                    {
+                        "id": "icd_chapter",
+                        "label": "ICD-10 chapter only",
+                        "bits": 3.5,
+                        "sens_factor": 0.5
+                    }
+                ],
+                "reason": "Link variants to diseases."
+            },
+            {
+                "category": "lifestyle",
+                "label": "Lifestyle questionnaires",
+                "group": "administrative",
+                "sensitivity": 4,
+                "required": false,
+                "default_level": "full",
+                "allowed_levels": [
+                    {
+                        "id": "full",
+                        "label": "Questionnaire answers",
+                        "bits": 4.0,
+                        "sens_factor": 1.0
+                    }
+                ],
+                "reason": "Environmental factors."
+            }
+        ],
+        "tags": [
+            "genetics",
+            "biobank"
+        ]
+    },
+    {
+        "id": "STUDY-CARDIO",
+        "title": "CardioReg: Heart-failure registry",
+        "short_title": "CardioReg",
+        "institution": "CardioReg Consortium",
+        "principal_investigator": "Prof. Dr. Anja Brenner",
+        "summary": "A national registry that tracks how people with heart disease fare under different treatments.",
+        "purpose": "Improve guidelines for heart failure and coronary disease by following 15,000 patients for 8 years.",
+        "duration_months": 96,
+        "retention_years": 15,
+        "participants_target": 15000,
+        "pseudonymisation": "Registry code issued by a trusted third party; contact data stored separately.",
+        "safeguards": [
+            "Secure analysis environment",
+            "No commercial sharing",
+            "Annual audit by the data-protection authority"
+        ],
+        "third_party_sharing": null,
+        "legal_basis": "Explicit consent (GDPR Art. 9(2)(a))",
+        "ethics_approval": "Ethics committee Ost, vote 2024/402",
+        "exposure_likelihood": "low",
+        "requested": [
+            {
+                "category": "birth_date",
+                "label": "Date of birth",
+                "group": "demographic",
+                "sensitivity": 2,
+                "required": true,
+                "default_level": "year",
+                "allowed_levels": [
+                    {
+                        "id": "month",
+                        "label": "Month and year",
+                        "bits": 10.1,
+                        "sens_factor": 0.8
+                    },
+                    {
+                        "id": "year",
+                        "label": "Year only",
+                        "bits": 6.5,
+                        "sens_factor": 0.5
+                    }
+                ],
+                "reason": "Age."
+            },
+            {
+                "category": "sex",
+                "label": "Sex",
+                "group": "demographic",
+                "sensitivity": 1,
+                "required": true,
+                "default_level": "full",
+                "allowed_levels": [
+                    {
+                        "id": "full",
+                        "label": "Sex",
+                        "bits": 1.0,
+                        "sens_factor": 1.0
+                    }
+                ],
+                "reason": "Sex differences in outcomes."
+            },
+            {
+                "category": "region",
+                "label": "Place of residence",
+                "group": "demographic",
+                "sensitivity": 3,
+                "required": true,
+                "default_level": "state",
+                "allowed_levels": [
+                    {
+                        "id": "postal3",
+                        "label": "First 3 digits of postcode",
+                        "bits": 9.6,
+                        "sens_factor": 0.7
+                    },
+                    {
+                        "id": "state",
+                        "label": "Federal state only",
+                        "bits": 4.0,
+                        "sens_factor": 0.3
+                    }
+                ],
+                "reason": "Regional care differences."
+            },
+            {
+                "category": "diagnoses",
+                "label": "Diagnoses",
+                "group": "clinical",
+                "sensitivity": 6,
+                "required": true,
+                "default_level": "icd_full",
+                "allowed_levels": [
+                    {
+                        "id": "icd_full",
+                        "label": "Full ICD-10 codes",
+                        "bits": 10.0,
+                        "sens_factor": 1.0
+                    },
+                    {
+                        "id": "icd_chapter",
+                        "label": "ICD-10 chapter only",
+                        "bits": 3.5,
+                        "sens_factor": 0.5
+                    }
+                ],
+                "reason": "Heart diagnoses."
+            },
+            {
+                "category": "procedures",
+                "label": "Procedures & surgeries",
+                "group": "clinical",
+                "sensitivity": 5,
+                "required": true,
+                "default_level": "full",
+                "allowed_levels": [
+                    {
+                        "id": "full",
+                        "label": "All procedures",
+                        "bits": 9.0,
+                        "sens_factor": 1.0
+                    },
+                    {
+                        "id": "summary",
+                        "label": "Summary counts",
+                        "bits": 3.0,
+                        "sens_factor": 0.5
+                    }
+                ],
+                "reason": "Stents, bypass and valve surgeries."
+            },
+            {
+                "category": "medications",
+                "label": "Medications",
+                "group": "clinical",
+                "sensitivity": 5,
+                "required": true,
+                "default_level": "full",
+                "allowed_levels": [
+                    {
+                        "id": "full",
+                        "label": "Drug names & dosage",
+                        "bits": 8.0,
+                        "sens_factor": 1.0
+                    },
+                    {
+                        "id": "class",
+                        "label": "Drug classes only",
+                        "bits": 3.5,
+                        "sens_factor": 0.5
+                    }
+                ],
+                "reason": "Treatment regimen."
+            },
+            {
+                "category": "lab_results",
+                "label": "Laboratory results",
+                "group": "clinical",
+                "sensitivity": 5,
+                "required": true,
+                "default_level": "full",
+                "allowed_levels": [
+                    {
+                        "id": "full",
+                        "label": "All values over time",
+                        "bits": 12.0,
+                        "sens_factor": 1.0
+                    },
+                    {
+                        "id": "summary",
+                        "label": "Averages per test",
+                        "bits": 5.0,
+                        "sens_factor": 0.5
+                    }
+                ],
+                "reason": "Cardiac biomarkers and kidney function."
+            },
+            {
+                "category": "vitals",
+                "label": "Vital signs",
+                "group": "clinical",
+                "sensitivity": 3,
+                "required": true,
+                "default_level": "full",
+                "allowed_levels": [
+                    {
+                        "id": "full",
+                        "label": "All measurements",
+                        "bits": 6.0,
+                        "sens_factor": 1.0
+                    },
+                    {
+                        "id": "summary",
+                        "label": "Averages",
+                        "bits": 3.0,
+                        "sens_factor": 0.5
+                    }
+                ],
+                "reason": "Blood pressure and weight."
+            },
+            {
+                "category": "imaging",
+                "label": "Imaging reports",
+                "group": "clinical",
+                "sensitivity": 6,
+                "required": false,
+                "default_level": "reports",
+                "allowed_levels": [
+                    {
+                        "id": "reports",
+                        "label": "Full reports",
+                        "bits": 10.0,
+                        "sens_factor": 1.0
+                    },
+                    {
+                        "id": "summary",
+                        "label": "Key findings only",
+                        "bits": 4.0,
+                        "sens_factor": 0.5
+                    }
+                ],
+                "reason": "Echocardiography reports."
+            },
+            {
+                "category": "wearable_heart",
+                "label": "Heart rate & ECG",
+                "group": "wearable",
+                "sensitivity": 5,
+                "required": false,
+                "default_level": "hr_daily",
+                "allowed_levels": [
+                    {
+                        "id": "ecg",
+                        "label": "Heart rate + ECG waveforms",
+                        "bits": 20.0,
+                        "sens_factor": 1.0
+                    },
+                    {
+                        "id": "hr_daily",
+                        "label": "Daily resting heart rate",
+                        "bits": 6.0,
+                        "sens_factor": 0.4
+                    }
+                ],
+                "reason": "Optional rhythm data."
+            },
+            {
+                "category": "documents",
+                "label": "Doctor's letters & notes",
+                "group": "clinical",
+                "sensitivity": 8,
+                "required": false,
+                "default_level": "full",
+                "allowed_levels": [
+                    {
+                        "id": "full",
+                        "label": "Full text",
+                        "bits": 16.0,
+                        "sens_factor": 1.0
+                    }
+                ],
+                "reason": "Optional: discharge letters."
+            }
+        ],
+        "tags": [
+            "heart",
+            "registry"
+        ]
+    },
+    {
+        "id": "STUDY-VAX",
+        "title": "VaxWatch: Vaccine safety monitoring",
+        "short_title": "VaxWatch",
+        "institution": "National Vaccine Safety Network",
+        "principal_investigator": "Dr. Petra Lenz",
+        "summary": "Monitor side effects of vaccines in real-world use.",
+        "purpose": "Detect rare side effects early by analysing vaccination records of 500,000 volunteers.",
+        "duration_months": 24,
+        "retention_years": 5,
+        "participants_target": 500000,
+        "pseudonymisation": "Irreversible pseudonym; only coarse demographic data is collected.",
+        "safeguards": [
+            "Secure analysis environment",
+            "Federal-level security audit",
+            "No third-party sharing"
+        ],
+        "third_party_sharing": null,
+        "legal_basis": "Explicit consent (GDPR Art. 9(2)(a))",
+        "ethics_approval": "Federal ethics board, vote 2026/003",
+        "exposure_likelihood": "low",
+        "requested": [
+            {
+                "category": "birth_date",
+                "label": "Date of birth",
+                "group": "demographic",
+                "sensitivity": 2,
+                "required": true,
+                "default_level": "year",
+                "allowed_levels": [
+                    {
+                        "id": "month",
+                        "label": "Month and year",
+                        "bits": 10.1,
+                        "sens_factor": 0.8
+                    },
+                    {
+                        "id": "year",
+                        "label": "Year only",
+                        "bits": 6.5,
+                        "sens_factor": 0.5
+                    }
+                ],
+                "reason": "Age group."
+            },
+            {
+                "category": "sex",
+                "label": "Sex",
+                "group": "demographic",
+                "sensitivity": 1,
+                "required": true,
+                "default_level": "full",
+                "allowed_levels": [
+                    {
+                        "id": "full",
+                        "label": "Sex",
+                        "bits": 1.0,
+                        "sens_factor": 1.0
+                    }
+                ],
+                "reason": "Sex-specific reactions."
+            },
+            {
+                "category": "region",
+                "label": "Place of residence",
+                "group": "demographic",
+                "sensitivity": 3,
+                "required": true,
+                "default_level": "state",
+                "allowed_levels": [
+                    {
+                        "id": "postal3",
+                        "label": "First 3 digits of postcode",
+                        "bits": 9.6,
+                        "sens_factor": 0.7
+                    },
+                    {
+                        "id": "state",
+                        "label": "Federal state only",
+                        "bits": 4.0,
+                        "sens_factor": 0.3
+                    }
+                ],
+                "reason": "Batch distribution by region."
+            },
+            {
+                "category": "vaccinations",
+                "label": "Vaccinations",
+                "group": "clinical",
+                "sensitivity": 2,
+                "required": true,
+                "default_level": "full",
+                "allowed_levels": [
+                    {
+                        "id": "full",
+                        "label": "All vaccinations",
+                        "bits": 5.0,
+                        "sens_factor": 1.0
+                    }
+                ],
+                "reason": "Vaccine type, batch and date."
+            }
+        ],
+        "tags": [
+            "vaccines",
+            "safety"
+        ]
+    }
+]

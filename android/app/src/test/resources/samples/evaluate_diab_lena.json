@@ -1,0 +1,417 @@
+{
+    "study_id": "STUDY-DIAB",
+    "patient_id": "P-1001",
+    "selections": [
+        {
+            "category": "birth_date",
+            "level": "year"
+        },
+        {
+            "category": "sex",
+            "level": "full"
+        },
+        {
+            "category": "region",
+            "level": "postal3"
+        },
+        {
+            "category": "diagnoses",
+            "level": "icd_full"
+        },
+        {
+            "category": "lab_results",
+            "level": "full"
+        },
+        {
+            "category": "medications",
+            "level": "full"
+        }
+    ],
+    "population": 83000000,
+    "bits_needed": 26.3,
+    "baseline": {
+        "bits": 6.7,
+        "crowd_size": 812275,
+        "reid_probability": 1.2311107645018232e-06,
+        "reid_score": 12,
+        "harm_score": 55,
+        "overall": 26,
+        "level": "moderate"
+    },
+    "current": {
+        "bits": 28.2,
+        "crowd_size": 1,
+        "reid_probability": 1.0,
+        "reid_score": 100,
+        "harm_score": 100,
+        "overall": 100,
+        "level": "critical"
+    },
+    "delta": 74,
+    "summary": "Because of 3 earlier leaks, sharing this data carries a very high risk (100/100) instead of moderate (26/100). With what an attacker already has, only about 1 person would fit the released profile (without the leaks: 812,275).",
+    "items": [
+        {
+            "category": "birth_date",
+            "label": "Date of birth",
+            "group": "demographic",
+            "level": "year",
+            "level_label": "Year only",
+            "required": true,
+            "bits": 6.5,
+            "sensitivity": 2,
+            "has_data": true,
+            "leaked": true,
+            "leak_coverage": 1.0,
+            "leaked_in": [
+                {
+                    "id": "INC-2024-02",
+                    "title": "LabNord Diagnostics exposed storage bucket",
+                    "date": "2024-01-22"
+                },
+                {
+                    "id": "INC-2024-03",
+                    "title": "FitBand Cloud credential-stuffing attack",
+                    "date": "2024-08-09"
+                },
+                {
+                    "id": "INC-2025-04",
+                    "title": "DIAB-NET registry export leak",
+                    "date": "2025-02-18"
+                }
+            ],
+            "linked_bits": 6.5,
+            "record_count": 1,
+            "preview": "1991"
+        },
+        {
+            "category": "sex",
+            "label": "Sex",
+            "group": "demographic",
+            "level": "full",
+            "level_label": "Sex",
+            "required": true,
+            "bits": 1.0,
+            "sensitivity": 1,
+            "has_data": true,
+            "leaked": true,
+            "leak_coverage": 1.0,
+            "leaked_in": [
+                {
+                    "id": "INC-2024-02",
+                    "title": "LabNord Diagnostics exposed storage bucket",
+                    "date": "2024-01-22"
+                },
+                {
+                    "id": "INC-2024-03",
+                    "title": "FitBand Cloud credential-stuffing attack",
+                    "date": "2024-08-09"
+                },
+                {
+                    "id": "INC-2025-04",
+                    "title": "DIAB-NET registry export leak",
+                    "date": "2025-02-18"
+                }
+            ],
+            "linked_bits": 1.0,
+            "record_count": 1,
+            "preview": "female"
+        },
+        {
+            "category": "region",
+            "label": "Place of residence",
+            "group": "demographic",
+            "level": "postal3",
+            "level_label": "First 3 digits of postcode",
+            "required": true,
+            "bits": 9.6,
+            "sensitivity": 3,
+            "has_data": true,
+            "leaked": true,
+            "leak_coverage": 1.0,
+            "leaked_in": [
+                {
+                    "id": "INC-2024-02",
+                    "title": "LabNord Diagnostics exposed storage bucket",
+                    "date": "2024-01-22"
+                },
+                {
+                    "id": "INC-2024-03",
+                    "title": "FitBand Cloud credential-stuffing attack",
+                    "date": "2024-08-09"
+                },
+                {
+                    "id": "INC-2025-04",
+                    "title": "DIAB-NET registry export leak",
+                    "date": "2025-02-18"
+                }
+            ],
+            "linked_bits": 9.6,
+            "record_count": 1,
+            "preview": "203xx"
+        },
+        {
+            "category": "diagnoses",
+            "label": "Diagnoses",
+            "group": "clinical",
+            "level": "icd_full",
+            "level_label": "Full ICD-10 codes",
+            "required": true,
+            "bits": 10.0,
+            "sensitivity": 6,
+            "has_data": true,
+            "leaked": true,
+            "leak_coverage": 1.0,
+            "leaked_in": [
+                {
+                    "id": "INC-2025-04",
+                    "title": "DIAB-NET registry export leak",
+                    "date": "2025-02-18"
+                }
+            ],
+            "linked_bits": 4.0,
+            "record_count": 1,
+            "preview": "E10.9"
+        },
+        {
+            "category": "lab_results",
+            "label": "Laboratory results",
+            "group": "clinical",
+            "level": "full",
+            "level_label": "All values over time",
+            "required": true,
+            "bits": 12.0,
+            "sensitivity": 5,
+            "has_data": true,
+            "leaked": true,
+            "leak_coverage": 0.71,
+            "leaked_in": [
+                {
+                    "id": "INC-2024-02",
+                    "title": "LabNord Diagnostics exposed storage bucket",
+                    "date": "2024-01-22"
+                },
+                {
+                    "id": "INC-2025-04",
+                    "title": "DIAB-NET registry export leak",
+                    "date": "2025-02-18"
+                }
+            ],
+            "linked_bits": 5.1,
+            "record_count": 14,
+            "preview": "14 entries"
+        },
+        {
+            "category": "medications",
+            "label": "Medications",
+            "group": "clinical",
+            "level": "full",
+            "level_label": "Drug names & dosage",
+            "required": true,
+            "bits": 8.0,
+            "sensitivity": 5,
+            "has_data": true,
+            "leaked": true,
+            "leak_coverage": 0.67,
+            "leaked_in": [
+                {
+                    "id": "INC-2025-04",
+                    "title": "DIAB-NET registry export leak",
+                    "date": "2025-02-18"
+                }
+            ],
+            "linked_bits": 2.0,
+            "record_count": 3,
+            "preview": "Insulin, Sertraline"
+        }
+    ],
+    "drivers": [
+        {
+            "id": "identity_link",
+            "title": "Your name can be attached to this data",
+            "text": "Your name and contact details are already circulating from earlier leaks. The data you would share overlaps with that leaked data (date of birth, sex, place of residence, diagnoses, laboratory results and medications), so someone holding the leaked file could find your record in the study data and put your name on it.",
+            "severity": "high",
+            "points": 22,
+            "categories": [
+                "birth_date",
+                "sex",
+                "region",
+                "diagnoses",
+                "lab_results",
+                "medications"
+            ],
+            "incidents": [
+                {
+                    "id": "INC-2024-02",
+                    "title": "LabNord Diagnostics exposed storage bucket",
+                    "date": "2024-01-22"
+                },
+                {
+                    "id": "INC-2024-03",
+                    "title": "FitBand Cloud credential-stuffing attack",
+                    "date": "2024-08-09"
+                },
+                {
+                    "id": "INC-2025-04",
+                    "title": "DIAB-NET registry export leak",
+                    "date": "2025-02-18"
+                }
+            ]
+        },
+        {
+            "id": "qi_triangulation",
+            "title": "Birth date, postcode and sex are already known",
+            "text": "Date of birth, sex and place of residence are the classic combination that identifies most people. They are already known together with your name, so sharing them again (even in generalised form) gives an attacker an easy match.",
+            "severity": "medium",
+            "points": 8,
+            "categories": [
+                "birth_date",
+                "sex",
+                "region"
+            ],
+            "incidents": [
+                {
+                    "id": "INC-2024-02",
+                    "title": "LabNord Diagnostics exposed storage bucket",
+                    "date": "2024-01-22"
+                },
+                {
+                    "id": "INC-2024-03",
+                    "title": "FitBand Cloud credential-stuffing attack",
+                    "date": "2024-08-09"
+                },
+                {
+                    "id": "INC-2025-04",
+                    "title": "DIAB-NET registry export leak",
+                    "date": "2025-02-18"
+                }
+            ]
+        },
+        {
+            "id": "diagnosis_course",
+            "title": "Leaked diagnosis + treatment details",
+            "text": "Your diagnoses have already leaked. Adding medications and laboratory results reveals how severe your condition is and how well it is controlled, which insurers or employers could misuse.",
+            "severity": "medium",
+            "points": 8,
+            "categories": [
+                "diagnoses",
+                "medications",
+                "lab_results"
+            ],
+            "incidents": [
+                {
+                    "id": "INC-2025-04",
+                    "title": "DIAB-NET registry export leak",
+                    "date": "2025-02-18"
+                },
+                {
+                    "id": "INC-2024-02",
+                    "title": "LabNord Diagnostics exposed storage bucket",
+                    "date": "2024-01-22"
+                }
+            ]
+        },
+        {
+            "id": "series_continuity",
+            "title": "Old measurements already leaked",
+            "text": "Your earlier laboratory results are in circulation. New values continue the same time series, which makes matching easy.",
+            "severity": "low",
+            "points": 6,
+            "categories": [
+                "lab_results"
+            ],
+            "incidents": [
+                {
+                    "id": "INC-2024-02",
+                    "title": "LabNord Diagnostics exposed storage bucket",
+                    "date": "2024-01-22"
+                },
+                {
+                    "id": "INC-2025-04",
+                    "title": "DIAB-NET registry export leak",
+                    "date": "2025-02-18"
+                }
+            ]
+        },
+        {
+            "id": "pseudonym_profile",
+            "title": "A pseudonymised copy of your data is circulating",
+            "text": "A leaked research file already holds diagnoses and medications under a pseudonym. New data can be linked to that profile and make it richer and easier to attribute.",
+            "severity": "low",
+            "points": 6,
+            "categories": [
+                "diagnoses",
+                "medications"
+            ],
+            "incidents": [
+                {
+                    "id": "INC-2025-04",
+                    "title": "DIAB-NET registry export leak",
+                    "date": "2025-02-18"
+                }
+            ]
+        },
+        {
+            "id": "accumulation",
+            "title": "Several leaks can be merged",
+            "text": "Your data appears in 3 separate leaks. Attackers routinely merge such files into one profile; every new data release adds to it.",
+            "severity": "low",
+            "points": 6,
+            "categories": [
+                "birth_date",
+                "sex",
+                "region"
+            ],
+            "incidents": [
+                {
+                    "id": "INC-2024-02",
+                    "title": "LabNord Diagnostics exposed storage bucket",
+                    "date": "2024-01-22"
+                },
+                {
+                    "id": "INC-2024-03",
+                    "title": "FitBand Cloud credential-stuffing attack",
+                    "date": "2024-08-09"
+                },
+                {
+                    "id": "INC-2025-04",
+                    "title": "DIAB-NET registry export leak",
+                    "date": "2025-02-18"
+                }
+            ]
+        }
+    ],
+    "suggestions": [
+        {
+            "kind": "coarsen",
+            "category": "region",
+            "label": "Share place of residence as 'Federal state only' instead of 'First 3 digits of postcode'",
+            "from_level": "postal3",
+            "to_level": "state",
+            "new_overall": 85,
+            "new_level": "critical",
+            "reduction": 15
+        },
+        {
+            "kind": "coarsen",
+            "category": "lab_results",
+            "label": "Share laboratory results as 'Averages per test' instead of 'All values over time'",
+            "from_level": "full",
+            "to_level": "summary",
+            "new_overall": 96,
+            "new_level": "critical",
+            "reduction": 4
+        },
+        {
+            "kind": "coarsen",
+            "category": "diagnoses",
+            "label": "Share diagnoses as 'ICD-10 chapter only' instead of 'Full ICD-10 codes'",
+            "from_level": "icd_full",
+            "to_level": "icd_chapter",
+            "new_overall": 97,
+            "new_level": "critical",
+            "reduction": 3
+        }
+    ],
+    "exposure_likelihood": "medium",
+    "leak_incident_count": 3
+}

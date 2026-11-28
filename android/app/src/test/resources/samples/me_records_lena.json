@@ -1,0 +1,1456 @@
+[
+    {
+        "id": "R-1001-068",
+        "source_id": "SRC-WEAR",
+        "source_name": "FitBand Cloud",
+        "category": "wearable_activity",
+        "category_label": "Activity & sleep",
+        "group": "wearable",
+        "title": "Activity & sleep Q3/2026",
+        "value": "11.290 steps/day",
+        "detail": "Average sleep 5h 54min",
+        "date": "2026-09-28",
+        "meta": {},
+        "leaked": false,
+        "leaked_in": []
+    },
+    {
+        "id": "R-1001-069",
+        "source_id": "SRC-WEAR",
+        "source_name": "FitBand Cloud",
+        "category": "wearable_heart",
+        "category_label": "Heart rate & ECG",
+        "group": "wearable",
+        "title": "Heart rate Q3/2026",
+        "value": "resting 53 bpm",
+        "detail": "16 ECG recordings",
+        "date": "2026-09-28",
+        "meta": {},
+        "leaked": false,
+        "leaked_in": []
+    },
+    {
+        "id": "R-1001-039",
+        "source_id": "SRC-INS",
+        "source_name": "BKK Nordlicht",
+        "category": "claims",
+        "category_label": "Billing & claims",
+        "group": "administrative",
+        "title": "Claims 2026 H1",
+        "value": "\u20ac 1271.66",
+        "detail": "11 billed services",
+        "date": "2026-06-30",
+        "meta": {},
+        "leaked": false,
+        "leaked_in": []
+    },
+    {
+        "id": "R-1001-066",
+        "source_id": "SRC-WEAR",
+        "source_name": "FitBand Cloud",
+        "category": "wearable_activity",
+        "category_label": "Activity & sleep",
+        "group": "wearable",
+        "title": "Activity & sleep Q2/2026",
+        "value": "8.103 steps/day",
+        "detail": "Average sleep 8h 44min",
+        "date": "2026-06-28",
+        "meta": {},
+        "leaked": false,
+        "leaked_in": []
+    },
+    {
+        "id": "R-1001-067",
+        "source_id": "SRC-WEAR",
+        "source_name": "FitBand Cloud",
+        "category": "wearable_heart",
+        "category_label": "Heart rate & ECG",
+        "group": "wearable",
+        "title": "Heart rate Q2/2026",
+        "value": "resting 66 bpm",
+        "detail": "11 ECG recordings",
+        "date": "2026-06-28",
+        "meta": {},
+        "leaked": false,
+        "leaked_in": []
+    },
+    {
+        "id": "R-1001-076",
+        "source_id": "SRC-WEAR",
+        "source_name": "FitBand Cloud",
+        "category": "location",
+        "category_label": "Location history",
+        "group": "wearable",
+        "title": "Location history H1/2026",
+        "value": "1224 places",
+        "detail": "GPS tracks incl. home and workplace",
+        "date": "2026-06-20",
+        "meta": {},
+        "leaked": false,
+        "leaked_in": []
+    },
+    {
+        "id": "R-1001-064",
+        "source_id": "SRC-WEAR",
+        "source_name": "FitBand Cloud",
+        "category": "wearable_activity",
+        "category_label": "Activity & sleep",
+        "group": "wearable",
+        "title": "Activity & sleep Q1/2026",
+        "value": "5.515 steps/day",
+        "detail": "Average sleep 6h 00min",
+        "date": "2026-03-28",
+        "meta": {},
+        "leaked": false,
+        "leaked_in": []
+    },
+    {
+        "id": "R-1001-065",
+        "source_id": "SRC-WEAR",
+        "source_name": "FitBand Cloud",
+        "category": "wearable_heart",
+        "category_label": "Heart rate & ECG",
+        "group": "wearable",
+        "title": "Heart rate Q1/2026",
+        "value": "resting 57 bpm",
+        "detail": "39 ECG recordings",
+        "date": "2026-03-28",
+        "meta": {},
+        "leaked": false,
+        "leaked_in": []
+    },
+    {
+        "id": "R-1001-062",
+        "source_id": "SRC-WEAR",
+        "source_name": "FitBand Cloud",
+        "category": "wearable_activity",
+        "category_label": "Activity & sleep",
+        "group": "wearable",
+        "title": "Activity & sleep Q4/2025",
+        "value": "7.627 steps/day",
+        "detail": "Average sleep 7h 04min",
+        "date": "2025-12-28",
+        "meta": {},
+        "leaked": false,
+        "leaked_in": []
+    },
+    {
+        "id": "R-1001-063",
+        "source_id": "SRC-WEAR",
+        "source_name": "FitBand Cloud",
+        "category": "wearable_heart",
+        "category_label": "Heart rate & ECG",
+        "group": "wearable",
+        "title": "Heart rate Q4/2025",
+        "value": "resting 68 bpm",
+        "detail": "7 ECG recordings",
+        "date": "2025-12-28",
+        "meta": {},
+        "leaked": false,
+        "leaked_in": []
+    },
+    {
+        "id": "R-1001-075",
+        "source_id": "SRC-WEAR",
+        "source_name": "FitBand Cloud",
+        "category": "location",
+        "category_label": "Location history",
+        "group": "wearable",
+        "title": "Location history H2/2025",
+        "value": "2401 places",
+        "detail": "GPS tracks incl. home and workplace",
+        "date": "2025-12-20",
+        "meta": {},
+        "leaked": false,
+        "leaked_in": []
+    },
+    {
+        "id": "R-1001-038",
+        "source_id": "SRC-INS",
+        "source_name": "BKK Nordlicht",
+        "category": "claims",
+        "category_label": "Billing & claims",
+        "group": "administrative",
+        "title": "Claims 2025 H2",
+        "value": "\u20ac 931.26",
+        "detail": "13 billed services",
+        "date": "2025-12-15",
+        "meta": {},
+        "leaked": false,
+        "leaked_in": []
+    },
+    {
+        "id": "R-1001-017",
+        "source_id": "SRC-LAB",
+        "source_name": "LabNord Diagnostics",
+        "category": "lab_results",
+        "category_label": "Laboratory results",
+        "group": "clinical",
+        "title": "Fasting glucose",
+        "value": "108 mg/dL",
+        "detail": "Reference 70\u201399 mg/dL",
+        "date": "2025-11-22",
+        "meta": {
+            "unit": "mg/dL",
+            "flag": "high",
+            "test": "glucose",
+            "ref": "70\u201399"
+        },
+        "leaked": false,
+        "leaked_in": []
+    },
+    {
+        "id": "R-1001-030",
+        "source_id": "SRC-GP",
+        "source_name": "Praxis Dr. Vogel",
+        "category": "lifestyle",
+        "category_label": "Lifestyle questionnaires",
+        "group": "administrative",
+        "title": "Lifestyle questionnaire 2025",
+        "value": "Never smoker",
+        "detail": "BMI 29.4",
+        "date": "2025-10-09",
+        "meta": {},
+        "leaked": false,
+        "leaked_in": []
+    },
+    {
+        "id": "R-1001-060",
+        "source_id": "SRC-WEAR",
+        "source_name": "FitBand Cloud",
+        "category": "wearable_activity",
+        "category_label": "Activity & sleep",
+        "group": "wearable",
+        "title": "Activity & sleep Q3/2025",
+        "value": "7.750 steps/day",
+        "detail": "Average sleep 5h 33min",
+        "date": "2025-09-28",
+        "meta": {},
+        "leaked": false,
+        "leaked_in": []
+    },
+    {
+        "id": "R-1001-061",
+        "source_id": "SRC-WEAR",
+        "source_name": "FitBand Cloud",
+        "category": "wearable_heart",
+        "category_label": "Heart rate & ECG",
+        "group": "wearable",
+        "title": "Heart rate Q3/2025",
+        "value": "resting 62 bpm",
+        "detail": "4 ECG recordings",
+        "date": "2025-09-28",
+        "meta": {},
+        "leaked": false,
+        "leaked_in": []
+    },
+    {
+        "id": "R-1001-010",
+        "source_id": "SRC-LAB",
+        "source_name": "LabNord Diagnostics",
+        "category": "lab_results",
+        "category_label": "Laboratory results",
+        "group": "clinical",
+        "title": "HbA1c",
+        "value": "7.0 %",
+        "detail": "Reference 4.0\u20135.6 %",
+        "date": "2025-09-23",
+        "meta": {
+            "unit": "%",
+            "flag": "high",
+            "test": "hba1c",
+            "ref": "4.0\u20135.6"
+        },
+        "leaked": false,
+        "leaked_in": []
+    },
+    {
+        "id": "R-1001-027",
+        "source_id": "SRC-GP",
+        "source_name": "Praxis Dr. Vogel",
+        "category": "vaccinations",
+        "category_label": "Vaccinations",
+        "group": "clinical",
+        "title": "Vaccination: Influenza",
+        "value": null,
+        "detail": "Batch 13EFGD",
+        "date": "2025-07-13",
+        "meta": {},
+        "leaked": false,
+        "leaked_in": []
+    },
+    {
+        "id": "R-1001-037",
+        "source_id": "SRC-INS",
+        "source_name": "BKK Nordlicht",
+        "category": "claims",
+        "category_label": "Billing & claims",
+        "group": "administrative",
+        "title": "Claims 2025 H1",
+        "value": "\u20ac 1852.44",
+        "detail": "11 billed services",
+        "date": "2025-06-30",
+        "meta": {},
+        "leaked": false,
+        "leaked_in": []
+    },
+    {
+        "id": "R-1001-058",
+        "source_id": "SRC-WEAR",
+        "source_name": "FitBand Cloud",
+        "category": "wearable_activity",
+        "category_label": "Activity & sleep",
+        "group": "wearable",
+        "title": "Activity & sleep Q2/2025",
+        "value": "10.505 steps/day",
+        "detail": "Average sleep 8h 37min",
+        "date": "2025-06-28",
+        "meta": {},
+        "leaked": false,
+        "leaked_in": []
+    },
+    {
+        "id": "R-1001-059",
+        "source_id": "SRC-WEAR",
+        "source_name": "FitBand Cloud",
+        "category": "wearable_heart",
+        "category_label": "Heart rate & ECG",
+        "group": "wearable",
+        "title": "Heart rate Q2/2025",
+        "value": "resting 66 bpm",
+        "detail": "26 ECG recordings",
+        "date": "2025-06-28",
+        "meta": {},
+        "leaked": false,
+        "leaked_in": []
+    },
+    {
+        "id": "R-1001-074",
+        "source_id": "SRC-WEAR",
+        "source_name": "FitBand Cloud",
+        "category": "location",
+        "category_label": "Location history",
+        "group": "wearable",
+        "title": "Location history H1/2025",
+        "value": "2575 places",
+        "detail": "GPS tracks incl. home and workplace",
+        "date": "2025-06-20",
+        "meta": {},
+        "leaked": false,
+        "leaked_in": []
+    },
+    {
+        "id": "R-1001-016",
+        "source_id": "SRC-LAB",
+        "source_name": "LabNord Diagnostics",
+        "category": "lab_results",
+        "category_label": "Laboratory results",
+        "group": "clinical",
+        "title": "Fasting glucose",
+        "value": "123 mg/dL",
+        "detail": "Reference 70\u201399 mg/dL",
+        "date": "2025-05-14",
+        "meta": {
+            "unit": "mg/dL",
+            "flag": "high",
+            "test": "glucose",
+            "ref": "70\u201399"
+        },
+        "leaked": false,
+        "leaked_in": []
+    },
+    {
+        "id": "R-1001-009",
+        "source_id": "SRC-LAB",
+        "source_name": "LabNord Diagnostics",
+        "category": "lab_results",
+        "category_label": "Laboratory results",
+        "group": "clinical",
+        "title": "HbA1c",
+        "value": "7.7 %",
+        "detail": "Reference 4.0\u20135.6 %",
+        "date": "2025-04-13",
+        "meta": {
+            "unit": "%",
+            "flag": "high",
+            "test": "hba1c",
+            "ref": "4.0\u20135.6"
+        },
+        "leaked": false,
+        "leaked_in": []
+    },
+    {
+        "id": "R-1001-056",
+        "source_id": "SRC-WEAR",
+        "source_name": "FitBand Cloud",
+        "category": "wearable_activity",
+        "category_label": "Activity & sleep",
+        "group": "wearable",
+        "title": "Activity & sleep Q1/2025",
+        "value": "6.265 steps/day",
+        "detail": "Average sleep 6h 28min",
+        "date": "2025-03-28",
+        "meta": {},
+        "leaked": false,
+        "leaked_in": []
+    },
+    {
+        "id": "R-1001-057",
+        "source_id": "SRC-WEAR",
+        "source_name": "FitBand Cloud",
+        "category": "wearable_heart",
+        "category_label": "Heart rate & ECG",
+        "group": "wearable",
+        "title": "Heart rate Q1/2025",
+        "value": "resting 58 bpm",
+        "detail": "39 ECG recordings",
+        "date": "2025-03-28",
+        "meta": {},
+        "leaked": false,
+        "leaked_in": []
+    },
+    {
+        "id": "R-1001-054",
+        "source_id": "SRC-WEAR",
+        "source_name": "FitBand Cloud",
+        "category": "wearable_activity",
+        "category_label": "Activity & sleep",
+        "group": "wearable",
+        "title": "Activity & sleep Q4/2024",
+        "value": "6.938 steps/day",
+        "detail": "Average sleep 8h 16min",
+        "date": "2024-12-28",
+        "meta": {},
+        "leaked": false,
+        "leaked_in": []
+    },
+    {
+        "id": "R-1001-055",
+        "source_id": "SRC-WEAR",
+        "source_name": "FitBand Cloud",
+        "category": "wearable_heart",
+        "category_label": "Heart rate & ECG",
+        "group": "wearable",
+        "title": "Heart rate Q4/2024",
+        "value": "resting 56 bpm",
+        "detail": "8 ECG recordings",
+        "date": "2024-12-28",
+        "meta": {},
+        "leaked": false,
+        "leaked_in": []
+    },
+    {
+        "id": "R-1001-073",
+        "source_id": "SRC-WEAR",
+        "source_name": "FitBand Cloud",
+        "category": "location",
+        "category_label": "Location history",
+        "group": "wearable",
+        "title": "Location history H2/2024",
+        "value": "1383 places",
+        "detail": "GPS tracks incl. home and workplace",
+        "date": "2024-12-20",
+        "meta": {},
+        "leaked": false,
+        "leaked_in": []
+    },
+    {
+        "id": "R-1001-036",
+        "source_id": "SRC-INS",
+        "source_name": "BKK Nordlicht",
+        "category": "claims",
+        "category_label": "Billing & claims",
+        "group": "administrative",
+        "title": "Claims 2024 H2",
+        "value": "\u20ac 1712.69",
+        "detail": "8 billed services",
+        "date": "2024-12-15",
+        "meta": {},
+        "leaked": false,
+        "leaked_in": []
+    },
+    {
+        "id": "R-1001-015",
+        "source_id": "SRC-LAB",
+        "source_name": "LabNord Diagnostics",
+        "category": "lab_results",
+        "category_label": "Laboratory results",
+        "group": "clinical",
+        "title": "Fasting glucose",
+        "value": "132 mg/dL",
+        "detail": "Reference 70\u201399 mg/dL",
+        "date": "2024-11-26",
+        "meta": {
+            "unit": "mg/dL",
+            "flag": "high",
+            "test": "glucose",
+            "ref": "70\u201399"
+        },
+        "leaked": true,
+        "leaked_in": [
+            {
+                "id": "INC-2025-04",
+                "title": "DIAB-NET registry export leak",
+                "date": "2025-02-18"
+            }
+        ]
+    },
+    {
+        "id": "R-1001-008",
+        "source_id": "SRC-LAB",
+        "source_name": "LabNord Diagnostics",
+        "category": "lab_results",
+        "category_label": "Laboratory results",
+        "group": "clinical",
+        "title": "HbA1c",
+        "value": "7.8 %",
+        "detail": "Reference 4.0\u20135.6 %",
+        "date": "2024-11-13",
+        "meta": {
+            "unit": "%",
+            "flag": "high",
+            "test": "hba1c",
+            "ref": "4.0\u20135.6"
+        },
+        "leaked": true,
+        "leaked_in": [
+            {
+                "id": "INC-2025-04",
+                "title": "DIAB-NET registry export leak",
+                "date": "2025-02-18"
+            }
+        ]
+    },
+    {
+        "id": "R-1001-052",
+        "source_id": "SRC-WEAR",
+        "source_name": "FitBand Cloud",
+        "category": "wearable_activity",
+        "category_label": "Activity & sleep",
+        "group": "wearable",
+        "title": "Activity & sleep Q3/2024",
+        "value": "10.276 steps/day",
+        "detail": "Average sleep 7h 46min",
+        "date": "2024-09-28",
+        "meta": {},
+        "leaked": false,
+        "leaked_in": []
+    },
+    {
+        "id": "R-1001-053",
+        "source_id": "SRC-WEAR",
+        "source_name": "FitBand Cloud",
+        "category": "wearable_heart",
+        "category_label": "Heart rate & ECG",
+        "group": "wearable",
+        "title": "Heart rate Q3/2024",
+        "value": "resting 72 bpm",
+        "detail": "27 ECG recordings",
+        "date": "2024-09-28",
+        "meta": {},
+        "leaked": false,
+        "leaked_in": []
+    },
+    {
+        "id": "R-1001-035",
+        "source_id": "SRC-INS",
+        "source_name": "BKK Nordlicht",
+        "category": "claims",
+        "category_label": "Billing & claims",
+        "group": "administrative",
+        "title": "Claims 2024 H1",
+        "value": "\u20ac 1736.86",
+        "detail": "14 billed services",
+        "date": "2024-06-30",
+        "meta": {},
+        "leaked": false,
+        "leaked_in": []
+    },
+    {
+        "id": "R-1001-050",
+        "source_id": "SRC-WEAR",
+        "source_name": "FitBand Cloud",
+        "category": "wearable_activity",
+        "category_label": "Activity & sleep",
+        "group": "wearable",
+        "title": "Activity & sleep Q2/2024",
+        "value": "8.752 steps/day",
+        "detail": "Average sleep 6h 34min",
+        "date": "2024-06-28",
+        "meta": {},
+        "leaked": true,
+        "leaked_in": [
+            {
+                "id": "INC-2024-03",
+                "title": "FitBand Cloud credential-stuffing attack",
+                "date": "2024-08-09"
+            }
+        ]
+    },
+    {
+        "id": "R-1001-051",
+        "source_id": "SRC-WEAR",
+        "source_name": "FitBand Cloud",
+        "category": "wearable_heart",
+        "category_label": "Heart rate & ECG",
+        "group": "wearable",
+        "title": "Heart rate Q2/2024",
+        "value": "resting 60 bpm",
+        "detail": "27 ECG recordings",
+        "date": "2024-06-28",
+        "meta": {},
+        "leaked": true,
+        "leaked_in": [
+            {
+                "id": "INC-2024-03",
+                "title": "FitBand Cloud credential-stuffing attack",
+                "date": "2024-08-09"
+            }
+        ]
+    },
+    {
+        "id": "R-1001-021",
+        "source_id": "SRC-GP",
+        "source_name": "Praxis Dr. Vogel",
+        "category": "vitals",
+        "category_label": "Vital signs",
+        "group": "clinical",
+        "title": "Body weight",
+        "value": "81.2 kg",
+        "detail": null,
+        "date": "2024-06-27",
+        "meta": {
+            "test": "weight"
+        },
+        "leaked": false,
+        "leaked_in": []
+    },
+    {
+        "id": "R-1001-072",
+        "source_id": "SRC-WEAR",
+        "source_name": "FitBand Cloud",
+        "category": "location",
+        "category_label": "Location history",
+        "group": "wearable",
+        "title": "Location history H1/2024",
+        "value": "2566 places",
+        "detail": "GPS tracks incl. home and workplace",
+        "date": "2024-06-20",
+        "meta": {},
+        "leaked": true,
+        "leaked_in": [
+            {
+                "id": "INC-2024-03",
+                "title": "FitBand Cloud credential-stuffing attack",
+                "date": "2024-08-09"
+            }
+        ]
+    },
+    {
+        "id": "R-1001-007",
+        "source_id": "SRC-LAB",
+        "source_name": "LabNord Diagnostics",
+        "category": "lab_results",
+        "category_label": "Laboratory results",
+        "group": "clinical",
+        "title": "HbA1c",
+        "value": "7.2 %",
+        "detail": "Reference 4.0\u20135.6 %",
+        "date": "2024-06-01",
+        "meta": {
+            "unit": "%",
+            "flag": "high",
+            "test": "hba1c",
+            "ref": "4.0\u20135.6"
+        },
+        "leaked": true,
+        "leaked_in": [
+            {
+                "id": "INC-2025-04",
+                "title": "DIAB-NET registry export leak",
+                "date": "2025-02-18"
+            }
+        ]
+    },
+    {
+        "id": "R-1001-014",
+        "source_id": "SRC-LAB",
+        "source_name": "LabNord Diagnostics",
+        "category": "lab_results",
+        "category_label": "Laboratory results",
+        "group": "clinical",
+        "title": "Fasting glucose",
+        "value": "124 mg/dL",
+        "detail": "Reference 70\u201399 mg/dL",
+        "date": "2024-05-09",
+        "meta": {
+            "unit": "mg/dL",
+            "flag": "high",
+            "test": "glucose",
+            "ref": "70\u201399"
+        },
+        "leaked": true,
+        "leaked_in": [
+            {
+                "id": "INC-2025-04",
+                "title": "DIAB-NET registry export leak",
+                "date": "2025-02-18"
+            }
+        ]
+    },
+    {
+        "id": "R-1001-048",
+        "source_id": "SRC-WEAR",
+        "source_name": "FitBand Cloud",
+        "category": "wearable_activity",
+        "category_label": "Activity & sleep",
+        "group": "wearable",
+        "title": "Activity & sleep Q1/2024",
+        "value": "11.415 steps/day",
+        "detail": "Average sleep 8h 06min",
+        "date": "2024-03-28",
+        "meta": {},
+        "leaked": true,
+        "leaked_in": [
+            {
+                "id": "INC-2024-03",
+                "title": "FitBand Cloud credential-stuffing attack",
+                "date": "2024-08-09"
+            }
+        ]
+    },
+    {
+        "id": "R-1001-049",
+        "source_id": "SRC-WEAR",
+        "source_name": "FitBand Cloud",
+        "category": "wearable_heart",
+        "category_label": "Heart rate & ECG",
+        "group": "wearable",
+        "title": "Heart rate Q1/2024",
+        "value": "resting 53 bpm",
+        "detail": "13 ECG recordings",
+        "date": "2024-03-28",
+        "meta": {},
+        "leaked": true,
+        "leaked_in": [
+            {
+                "id": "INC-2024-03",
+                "title": "FitBand Cloud credential-stuffing attack",
+                "date": "2024-08-09"
+            }
+        ]
+    },
+    {
+        "id": "R-1001-026",
+        "source_id": "SRC-GP",
+        "source_name": "Praxis Dr. Vogel",
+        "category": "vaccinations",
+        "category_label": "Vaccinations",
+        "group": "clinical",
+        "title": "Vaccination: Influenza",
+        "value": null,
+        "detail": "Batch 3EEB42",
+        "date": "2024-01-19",
+        "meta": {},
+        "leaked": false,
+        "leaked_in": []
+    },
+    {
+        "id": "R-1001-006",
+        "source_id": "SRC-LAB",
+        "source_name": "LabNord Diagnostics",
+        "category": "lab_results",
+        "category_label": "Laboratory results",
+        "group": "clinical",
+        "title": "HbA1c",
+        "value": "7.6 %",
+        "detail": "Reference 4.0\u20135.6 %",
+        "date": "2023-12-29",
+        "meta": {
+            "unit": "%",
+            "flag": "high",
+            "test": "hba1c",
+            "ref": "4.0\u20135.6"
+        },
+        "leaked": true,
+        "leaked_in": [
+            {
+                "id": "INC-2024-02",
+                "title": "LabNord Diagnostics exposed storage bucket",
+                "date": "2024-01-22"
+            },
+            {
+                "id": "INC-2025-04",
+                "title": "DIAB-NET registry export leak",
+                "date": "2025-02-18"
+            }
+        ]
+    },
+    {
+        "id": "R-1001-046",
+        "source_id": "SRC-WEAR",
+        "source_name": "FitBand Cloud",
+        "category": "wearable_activity",
+        "category_label": "Activity & sleep",
+        "group": "wearable",
+        "title": "Activity & sleep Q4/2023",
+        "value": "11.144 steps/day",
+        "detail": "Average sleep 6h 59min",
+        "date": "2023-12-28",
+        "meta": {},
+        "leaked": true,
+        "leaked_in": [
+            {
+                "id": "INC-2024-03",
+                "title": "FitBand Cloud credential-stuffing attack",
+                "date": "2024-08-09"
+            }
+        ]
+    },
+    {
+        "id": "R-1001-047",
+        "source_id": "SRC-WEAR",
+        "source_name": "FitBand Cloud",
+        "category": "wearable_heart",
+        "category_label": "Heart rate & ECG",
+        "group": "wearable",
+        "title": "Heart rate Q4/2023",
+        "value": "resting 71 bpm",
+        "detail": "23 ECG recordings",
+        "date": "2023-12-28",
+        "meta": {},
+        "leaked": true,
+        "leaked_in": [
+            {
+                "id": "INC-2024-03",
+                "title": "FitBand Cloud credential-stuffing attack",
+                "date": "2024-08-09"
+            }
+        ]
+    },
+    {
+        "id": "R-1001-071",
+        "source_id": "SRC-WEAR",
+        "source_name": "FitBand Cloud",
+        "category": "location",
+        "category_label": "Location history",
+        "group": "wearable",
+        "title": "Location history H2/2023",
+        "value": "2371 places",
+        "detail": "GPS tracks incl. home and workplace",
+        "date": "2023-12-20",
+        "meta": {},
+        "leaked": true,
+        "leaked_in": [
+            {
+                "id": "INC-2024-03",
+                "title": "FitBand Cloud credential-stuffing attack",
+                "date": "2024-08-09"
+            }
+        ]
+    },
+    {
+        "id": "R-1001-034",
+        "source_id": "SRC-INS",
+        "source_name": "BKK Nordlicht",
+        "category": "claims",
+        "category_label": "Billing & claims",
+        "group": "administrative",
+        "title": "Claims 2023 H2",
+        "value": "\u20ac 1740.51",
+        "detail": "4 billed services",
+        "date": "2023-12-15",
+        "meta": {},
+        "leaked": false,
+        "leaked_in": []
+    },
+    {
+        "id": "R-1001-020",
+        "source_id": "SRC-GP",
+        "source_name": "Praxis Dr. Vogel",
+        "category": "vitals",
+        "category_label": "Vital signs",
+        "group": "clinical",
+        "title": "Body weight",
+        "value": "81.8 kg",
+        "detail": null,
+        "date": "2023-12-02",
+        "meta": {
+            "test": "weight"
+        },
+        "leaked": false,
+        "leaked_in": []
+    },
+    {
+        "id": "R-1001-013",
+        "source_id": "SRC-LAB",
+        "source_name": "LabNord Diagnostics",
+        "category": "lab_results",
+        "category_label": "Laboratory results",
+        "group": "clinical",
+        "title": "Fasting glucose",
+        "value": "91.2 mg/dL",
+        "detail": "Reference 70\u201399 mg/dL",
+        "date": "2023-11-13",
+        "meta": {
+            "unit": "mg/dL",
+            "flag": "normal",
+            "test": "glucose",
+            "ref": "70\u201399"
+        },
+        "leaked": true,
+        "leaked_in": [
+            {
+                "id": "INC-2024-02",
+                "title": "LabNord Diagnostics exposed storage bucket",
+                "date": "2024-01-22"
+            },
+            {
+                "id": "INC-2025-04",
+                "title": "DIAB-NET registry export leak",
+                "date": "2025-02-18"
+            }
+        ]
+    },
+    {
+        "id": "R-1001-044",
+        "source_id": "SRC-WEAR",
+        "source_name": "FitBand Cloud",
+        "category": "wearable_activity",
+        "category_label": "Activity & sleep",
+        "group": "wearable",
+        "title": "Activity & sleep Q3/2023",
+        "value": "7.671 steps/day",
+        "detail": "Average sleep 5h 57min",
+        "date": "2023-09-28",
+        "meta": {},
+        "leaked": true,
+        "leaked_in": [
+            {
+                "id": "INC-2024-03",
+                "title": "FitBand Cloud credential-stuffing attack",
+                "date": "2024-08-09"
+            }
+        ]
+    },
+    {
+        "id": "R-1001-045",
+        "source_id": "SRC-WEAR",
+        "source_name": "FitBand Cloud",
+        "category": "wearable_heart",
+        "category_label": "Heart rate & ECG",
+        "group": "wearable",
+        "title": "Heart rate Q3/2023",
+        "value": "resting 64 bpm",
+        "detail": "14 ECG recordings",
+        "date": "2023-09-28",
+        "meta": {},
+        "leaked": true,
+        "leaked_in": [
+            {
+                "id": "INC-2024-03",
+                "title": "FitBand Cloud credential-stuffing attack",
+                "date": "2024-08-09"
+            }
+        ]
+    },
+    {
+        "id": "R-1001-033",
+        "source_id": "SRC-INS",
+        "source_name": "BKK Nordlicht",
+        "category": "claims",
+        "category_label": "Billing & claims",
+        "group": "administrative",
+        "title": "Claims 2023 H1",
+        "value": "\u20ac 1878.09",
+        "detail": "14 billed services",
+        "date": "2023-06-30",
+        "meta": {},
+        "leaked": false,
+        "leaked_in": []
+    },
+    {
+        "id": "R-1001-042",
+        "source_id": "SRC-WEAR",
+        "source_name": "FitBand Cloud",
+        "category": "wearable_activity",
+        "category_label": "Activity & sleep",
+        "group": "wearable",
+        "title": "Activity & sleep Q2/2023",
+        "value": "11.508 steps/day",
+        "detail": "Average sleep 8h 59min",
+        "date": "2023-06-28",
+        "meta": {},
+        "leaked": true,
+        "leaked_in": [
+            {
+                "id": "INC-2024-03",
+                "title": "FitBand Cloud credential-stuffing attack",
+                "date": "2024-08-09"
+            }
+        ]
+    },
+    {
+        "id": "R-1001-043",
+        "source_id": "SRC-WEAR",
+        "source_name": "FitBand Cloud",
+        "category": "wearable_heart",
+        "category_label": "Heart rate & ECG",
+        "group": "wearable",
+        "title": "Heart rate Q2/2023",
+        "value": "resting 61 bpm",
+        "detail": "23 ECG recordings",
+        "date": "2023-06-28",
+        "meta": {},
+        "leaked": true,
+        "leaked_in": [
+            {
+                "id": "INC-2024-03",
+                "title": "FitBand Cloud credential-stuffing attack",
+                "date": "2024-08-09"
+            }
+        ]
+    },
+    {
+        "id": "R-1001-019",
+        "source_id": "SRC-GP",
+        "source_name": "Praxis Dr. Vogel",
+        "category": "vitals",
+        "category_label": "Vital signs",
+        "group": "clinical",
+        "title": "Body weight",
+        "value": "81.6 kg",
+        "detail": null,
+        "date": "2023-06-21",
+        "meta": {
+            "test": "weight"
+        },
+        "leaked": false,
+        "leaked_in": []
+    },
+    {
+        "id": "R-1001-070",
+        "source_id": "SRC-WEAR",
+        "source_name": "FitBand Cloud",
+        "category": "location",
+        "category_label": "Location history",
+        "group": "wearable",
+        "title": "Location history H1/2023",
+        "value": "2304 places",
+        "detail": "GPS tracks incl. home and workplace",
+        "date": "2023-06-20",
+        "meta": {},
+        "leaked": true,
+        "leaked_in": [
+            {
+                "id": "INC-2024-03",
+                "title": "FitBand Cloud credential-stuffing attack",
+                "date": "2024-08-09"
+            }
+        ]
+    },
+    {
+        "id": "R-1001-005",
+        "source_id": "SRC-LAB",
+        "source_name": "LabNord Diagnostics",
+        "category": "lab_results",
+        "category_label": "Laboratory results",
+        "group": "clinical",
+        "title": "HbA1c",
+        "value": "7.6 %",
+        "detail": "Reference 4.0\u20135.6 %",
+        "date": "2023-06-17",
+        "meta": {
+            "unit": "%",
+            "flag": "high",
+            "test": "hba1c",
+            "ref": "4.0\u20135.6"
+        },
+        "leaked": true,
+        "leaked_in": [
+            {
+                "id": "INC-2024-02",
+                "title": "LabNord Diagnostics exposed storage bucket",
+                "date": "2024-01-22"
+            },
+            {
+                "id": "INC-2025-04",
+                "title": "DIAB-NET registry export leak",
+                "date": "2025-02-18"
+            }
+        ]
+    },
+    {
+        "id": "R-1001-012",
+        "source_id": "SRC-LAB",
+        "source_name": "LabNord Diagnostics",
+        "category": "lab_results",
+        "category_label": "Laboratory results",
+        "group": "clinical",
+        "title": "Fasting glucose",
+        "value": "140 mg/dL",
+        "detail": "Reference 70\u201399 mg/dL",
+        "date": "2023-06-09",
+        "meta": {
+            "unit": "mg/dL",
+            "flag": "high",
+            "test": "glucose",
+            "ref": "70\u201399"
+        },
+        "leaked": true,
+        "leaked_in": [
+            {
+                "id": "INC-2024-02",
+                "title": "LabNord Diagnostics exposed storage bucket",
+                "date": "2024-01-22"
+            },
+            {
+                "id": "INC-2025-04",
+                "title": "DIAB-NET registry export leak",
+                "date": "2025-02-18"
+            }
+        ]
+    },
+    {
+        "id": "R-1001-024",
+        "source_id": "SRC-GP",
+        "source_name": "Praxis Dr. Vogel",
+        "category": "mental_health",
+        "category_label": "Mental health",
+        "group": "sensitive",
+        "title": "Psychotherapy report (CBT, 12 sessions)",
+        "value": null,
+        "detail": "Patient reports improved mood; continuing outpatient therapy.",
+        "date": "2023-03-29",
+        "meta": {},
+        "leaked": false,
+        "leaked_in": []
+    },
+    {
+        "id": "R-1001-040",
+        "source_id": "SRC-WEAR",
+        "source_name": "FitBand Cloud",
+        "category": "wearable_activity",
+        "category_label": "Activity & sleep",
+        "group": "wearable",
+        "title": "Activity & sleep Q1/2023",
+        "value": "6.863 steps/day",
+        "detail": "Average sleep 6h 41min",
+        "date": "2023-03-28",
+        "meta": {},
+        "leaked": true,
+        "leaked_in": [
+            {
+                "id": "INC-2024-03",
+                "title": "FitBand Cloud credential-stuffing attack",
+                "date": "2024-08-09"
+            }
+        ]
+    },
+    {
+        "id": "R-1001-041",
+        "source_id": "SRC-WEAR",
+        "source_name": "FitBand Cloud",
+        "category": "wearable_heart",
+        "category_label": "Heart rate & ECG",
+        "group": "wearable",
+        "title": "Heart rate Q1/2023",
+        "value": "resting 67 bpm",
+        "detail": "14 ECG recordings",
+        "date": "2023-03-28",
+        "meta": {},
+        "leaked": true,
+        "leaked_in": [
+            {
+                "id": "INC-2024-03",
+                "title": "FitBand Cloud credential-stuffing attack",
+                "date": "2024-08-09"
+            }
+        ]
+    },
+    {
+        "id": "R-1001-028",
+        "source_id": "SRC-GP",
+        "source_name": "Praxis Dr. Vogel",
+        "category": "vaccinations",
+        "category_label": "Vaccinations",
+        "group": "clinical",
+        "title": "Vaccination: COVID-19 booster",
+        "value": null,
+        "detail": "Batch FH37FA",
+        "date": "2023-03-18",
+        "meta": {},
+        "leaked": false,
+        "leaked_in": []
+    },
+    {
+        "id": "R-1001-029",
+        "source_id": "SRC-GP",
+        "source_name": "Praxis Dr. Vogel",
+        "category": "lifestyle",
+        "category_label": "Lifestyle questionnaires",
+        "group": "administrative",
+        "title": "Lifestyle questionnaire 2023",
+        "value": "Never smoker",
+        "detail": "Alcohol: 2 drinks/week; exercise 3x/week",
+        "date": "2023-03-13",
+        "meta": {},
+        "leaked": false,
+        "leaked_in": []
+    },
+    {
+        "id": "R-1001-018",
+        "source_id": "SRC-GP",
+        "source_name": "Praxis Dr. Vogel",
+        "category": "vitals",
+        "category_label": "Vital signs",
+        "group": "clinical",
+        "title": "Body weight",
+        "value": "86.4 kg",
+        "detail": null,
+        "date": "2023-01-04",
+        "meta": {
+            "test": "weight"
+        },
+        "leaked": false,
+        "leaked_in": []
+    },
+    {
+        "id": "R-1001-011",
+        "source_id": "SRC-LAB",
+        "source_name": "LabNord Diagnostics",
+        "category": "lab_results",
+        "category_label": "Laboratory results",
+        "group": "clinical",
+        "title": "Fasting glucose",
+        "value": "144 mg/dL",
+        "detail": "Reference 70\u201399 mg/dL",
+        "date": "2022-12-18",
+        "meta": {
+            "unit": "mg/dL",
+            "flag": "high",
+            "test": "glucose",
+            "ref": "70\u201399"
+        },
+        "leaked": true,
+        "leaked_in": [
+            {
+                "id": "INC-2024-02",
+                "title": "LabNord Diagnostics exposed storage bucket",
+                "date": "2024-01-22"
+            },
+            {
+                "id": "INC-2025-04",
+                "title": "DIAB-NET registry export leak",
+                "date": "2025-02-18"
+            }
+        ]
+    },
+    {
+        "id": "R-1001-032",
+        "source_id": "SRC-INS",
+        "source_name": "BKK Nordlicht",
+        "category": "claims",
+        "category_label": "Billing & claims",
+        "group": "administrative",
+        "title": "Claims 2022 H2",
+        "value": "\u20ac 659.09",
+        "detail": "5 billed services",
+        "date": "2022-12-15",
+        "meta": {},
+        "leaked": false,
+        "leaked_in": []
+    },
+    {
+        "id": "R-1001-004",
+        "source_id": "SRC-LAB",
+        "source_name": "LabNord Diagnostics",
+        "category": "lab_results",
+        "category_label": "Laboratory results",
+        "group": "clinical",
+        "title": "HbA1c",
+        "value": "7.8 %",
+        "detail": "Reference 4.0\u20135.6 %",
+        "date": "2022-12-09",
+        "meta": {
+            "unit": "%",
+            "flag": "high",
+            "test": "hba1c",
+            "ref": "4.0\u20135.6"
+        },
+        "leaked": true,
+        "leaked_in": [
+            {
+                "id": "INC-2024-02",
+                "title": "LabNord Diagnostics exposed storage bucket",
+                "date": "2024-01-22"
+            },
+            {
+                "id": "INC-2025-04",
+                "title": "DIAB-NET registry export leak",
+                "date": "2025-02-18"
+            }
+        ]
+    },
+    {
+        "id": "R-1001-077",
+        "source_id": "SRC-LAB",
+        "source_name": "LabNord Diagnostics",
+        "category": "genetic",
+        "category_label": "Genetic data",
+        "group": "sensitive",
+        "title": "Genetic test",
+        "value": "Completed",
+        "detail": "HLA-DQ2/DQ8 risk panel: positive",
+        "date": "2022-09-14",
+        "meta": {},
+        "leaked": true,
+        "leaked_in": [
+            {
+                "id": "INC-2024-02",
+                "title": "LabNord Diagnostics exposed storage bucket",
+                "date": "2024-01-22"
+            },
+            {
+                "id": "INC-2025-04",
+                "title": "DIAB-NET registry export leak",
+                "date": "2025-02-18"
+            }
+        ]
+    },
+    {
+        "id": "R-1001-031",
+        "source_id": "SRC-INS",
+        "source_name": "BKK Nordlicht",
+        "category": "claims",
+        "category_label": "Billing & claims",
+        "group": "administrative",
+        "title": "Claims 2022 H1",
+        "value": "\u20ac 176.43",
+        "detail": "9 billed services",
+        "date": "2022-06-30",
+        "meta": {},
+        "leaked": false,
+        "leaked_in": []
+    },
+    {
+        "id": "R-1001-023",
+        "source_id": "SRC-GP",
+        "source_name": "Praxis Dr. Vogel",
+        "category": "medications",
+        "category_label": "Medications",
+        "group": "clinical",
+        "title": "Sertraline 50 mg daily",
+        "value": "Antidepressants",
+        "detail": "Prescription",
+        "date": "2019-12-26",
+        "meta": {
+            "class": "Antidepressants"
+        },
+        "leaked": false,
+        "leaked_in": []
+    },
+    {
+        "id": "R-1001-022",
+        "source_id": "SRC-GP",
+        "source_name": "Praxis Dr. Vogel",
+        "category": "mental_health",
+        "category_label": "Mental health",
+        "group": "sensitive",
+        "title": "Moderate depressive episode",
+        "value": "F32.1",
+        "detail": "Chapter F: Mental & behavioural",
+        "date": "2019-12-01",
+        "meta": {
+            "icd": "F32.1",
+            "chapter": "F"
+        },
+        "leaked": false,
+        "leaked_in": []
+    },
+    {
+        "id": "R-1001-025",
+        "source_id": "SRC-GP",
+        "source_name": "Praxis Dr. Vogel",
+        "category": "vaccinations",
+        "category_label": "Vaccinations",
+        "group": "clinical",
+        "title": "Vaccination: Tetanus/diphtheria/pertussis booster",
+        "value": null,
+        "detail": "Batch 562G8H",
+        "date": "2018-03-15",
+        "meta": {},
+        "leaked": false,
+        "leaked_in": []
+    },
+    {
+        "id": "R-1001-002",
+        "source_id": "SRC-GP",
+        "source_name": "Praxis Dr. Vogel",
+        "category": "medications",
+        "category_label": "Medications",
+        "group": "clinical",
+        "title": "Insulin glargine 20 IU nightly",
+        "value": "Antidiabetics",
+        "detail": "Prescription",
+        "date": "2012-06-01",
+        "meta": {
+            "class": "Antidiabetics"
+        },
+        "leaked": true,
+        "leaked_in": [
+            {
+                "id": "INC-2025-04",
+                "title": "DIAB-NET registry export leak",
+                "date": "2025-02-18"
+            }
+        ]
+    },
+    {
+        "id": "R-1001-003",
+        "source_id": "SRC-GP",
+        "source_name": "Praxis Dr. Vogel",
+        "category": "medications",
+        "category_label": "Medications",
+        "group": "clinical",
+        "title": "Insulin aspart with meals",
+        "value": "Antidiabetics",
+        "detail": "Prescription",
+        "date": "2012-05-25",
+        "meta": {
+            "class": "Antidiabetics"
+        },
+        "leaked": true,
+        "leaked_in": [
+            {
+                "id": "INC-2025-04",
+                "title": "DIAB-NET registry export leak",
+                "date": "2025-02-18"
+            }
+        ]
+    },
+    {
+        "id": "R-1001-001",
+        "source_id": "SRC-GP",
+        "source_name": "Praxis Dr. Vogel",
+        "category": "diagnoses",
+        "category_label": "Diagnoses",
+        "group": "clinical",
+        "title": "Type 1 diabetes mellitus without complications",
+        "value": "E10.9",
+        "detail": "Chapter E: Endocrine, nutritional & metabolic",
+        "date": "2012-05-18",
+        "meta": {
+            "icd": "E10.9",
+            "chapter": "E"
+        },
+        "leaked": true,
+        "leaked_in": [
+            {
+                "id": "INC-2025-04",
+                "title": "DIAB-NET registry export leak",
+                "date": "2025-02-18"
+            }
+        ]
+    }
+]

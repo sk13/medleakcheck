@@ -1,0 +1,5 @@
+/* MedLeakCheck – app-level styles (design tokens live in projects/shared/src/styles/theme.css) */
+.page { padding-block: 28px 8px; }
+.section { margin-top: 34px; scroll-margin-top: 130px; }
+.section > .head { margin-bottom: 14px; }
+.section > .head p { color: var(--muted); max-width: 70ch; margin-top: 4px; }

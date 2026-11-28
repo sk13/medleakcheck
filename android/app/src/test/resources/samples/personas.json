@@ -1,0 +1,142 @@
+[
+    {
+        "id": "P-1001",
+        "name": "Lena Hoffmann",
+        "insurance_id": "SYN-10016830",
+        "age": 35,
+        "city": "Hamburg",
+        "blurb": "34, type 1 diabetes and depression. Wears a fitness band, takes part in a diabetes registry. Data from three leaks has accumulated.",
+        "tags": [
+            "3 leaks",
+            "pseudonymised data",
+            "wearable"
+        ]
+    },
+    {
+        "id": "P-1002",
+        "name": "Markus Weber",
+        "insurance_id": "SYN-10028570",
+        "age": 58,
+        "city": "M\u00fcnchen",
+        "blurb": "58, hypertension, type 2 diabetes and coronary heart disease. Hospital and insurer both leaked his data.",
+        "tags": [
+            "hospital leak",
+            "insurer leak"
+        ]
+    },
+    {
+        "id": "P-1003",
+        "name": "Sofia Yilmaz",
+        "insurance_id": "SYN-10033803",
+        "age": 41,
+        "city": "Berlin",
+        "blurb": "41, asthma, anxiety, fertility treatment. A wearable-cloud leak exposed her GPS history.",
+        "tags": [
+            "wearable leak",
+            "location"
+        ]
+    },
+    {
+        "id": "P-1004",
+        "name": "Jonas Kr\u00fcger",
+        "insurance_id": "SYN-10042337",
+        "age": 25,
+        "city": "Leipzig",
+        "blurb": "25, type 1 diabetes and a knee injury. No known leaks: the demo baseline. Use the Console to 'leak' his lab results and watch his research risk jump in the apps.",
+        "tags": [
+            "no leaks",
+            "demo baseline"
+        ]
+    },
+    {
+        "id": "P-1005",
+        "name": "Helga Schneider",
+        "insurance_id": "SYN-10052245",
+        "age": 77,
+        "city": "Dresden",
+        "blurb": "77, heart failure and atrial fibrillation. Hospital, insurer and online pharmacy leaked her data.",
+        "tags": [
+            "3 leaks",
+            "hospital leak"
+        ]
+    },
+    {
+        "id": "P-1006",
+        "name": "Tobias Nowak",
+        "insurance_id": "SYN-10062515",
+        "age": 47,
+        "city": "Stuttgart",
+        "blurb": "47, cystic fibrosis (a rare disease). His genetic test result leaked from the laboratory.",
+        "tags": [
+            "genetic leak",
+            "rare disease"
+        ]
+    },
+    {
+        "id": "P-1007",
+        "name": "Mara Engel",
+        "insurance_id": "SYN-10071355",
+        "age": 54,
+        "city": "Frankfurt",
+        "blurb": "Online pharmacy customer.",
+        "tags": [
+            "pharmacy leak"
+        ]
+    },
+    {
+        "id": "P-1008",
+        "name": "Matteo Dietrich",
+        "insurance_id": "SYN-10085393",
+        "age": 63,
+        "city": "Hannover",
+        "blurb": "Type 2 diabetes, registry participant.",
+        "tags": [
+            "insurer leak",
+            "pseudonymised data"
+        ]
+    },
+    {
+        "id": "P-1009",
+        "name": "Paula Lorenz",
+        "insurance_id": "SYN-10094979",
+        "age": 30,
+        "city": "Bremen",
+        "blurb": "Fitness-tracker user without leaks.",
+        "tags": [
+            "no leaks"
+        ]
+    },
+    {
+        "id": "P-1010",
+        "name": "David Fischer",
+        "insurance_id": "SYN-10103450",
+        "age": 68,
+        "city": "N\u00fcrnberg",
+        "blurb": "Hospital and wearable leak.",
+        "tags": [
+            "2 leaks"
+        ]
+    },
+    {
+        "id": "P-1011",
+        "name": "Viktor Brandt",
+        "insurance_id": "SYN-10116743",
+        "age": 38,
+        "city": "D\u00fcsseldorf",
+        "blurb": "Lab results leaked.",
+        "tags": [
+            "lab leak"
+        ]
+    },
+    {
+        "id": "P-1012",
+        "name": "Katharina Haas",
+        "insurance_id": "SYN-10124295",
+        "age": 46,
+        "city": "K\u00f6ln",
+        "blurb": "No known leaks.",
+        "tags": [
+            "no leaks"
+        ]
+    }
+]

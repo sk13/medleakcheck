@@ -1,0 +1,42 @@
+[
+    {
+        "id": "AL-1001-3",
+        "kind": "new_leak",
+        "title": "Your data was found in a leak: DIAB-NET registry export leak",
+        "body": "Open the leak report to see which of your data was exposed and what you can do.",
+        "created_at": "2025-02-21T08:30:00",
+        "read": false,
+        "incident_id": "INC-2025-04",
+        "consent_id": null
+    },
+    {
+        "id": "AL-1001-C1",
+        "kind": "consent_risk",
+        "title": "Risk of your participation in DIAB-NET increased",
+        "body": "After 'DIAB-NET registry export leak' the risk rose from moderate to very high (100/100). You may want to review or withdraw your consent.",
+        "created_at": "2025-02-18T09:00:00",
+        "read": false,
+        "incident_id": null,
+        "consent_id": "CON-1001-DIA"
+    },
+    {
+        "id": "AL-1001-2",
+        "kind": "new_leak",
+        "title": "Your data was found in a leak: FitBand Cloud credential-stuffing attack",
+        "body": "Open the leak report to see which of your data was exposed and what you can do.",
+        "created_at": "2024-08-12T08:30:00",
+        "read": true,
+        "incident_id": "INC-2024-03",
+        "consent_id": null
+    },
+    {
+        "id": "AL-1001-1",
+        "kind": "new_leak",
+        "title": "Your data was found in a leak: LabNord Diagnostics exposed storage bucket",
+        "body": "Open the leak report to see which of your data was exposed and what you can do.",
+        "created_at": "2024-01-25T08:30:00",
+        "read": true,
+        "incident_id": "INC-2024-02",
+        "consent_id": null
+    }
+]

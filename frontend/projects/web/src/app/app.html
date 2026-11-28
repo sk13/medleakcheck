@@ -1,0 +1,33 @@
+<a class="skip" href="#main">Skip to content</a>
+<header class="top no-print">
+  <div class="container bar">
+    <a routerLink="/" class="brand" aria-label="MedLeakCheck, home">
+      <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+        <path d="M16 2 4 6.5v8.2c0 7.2 4.8 12.7 12 15.3 7.2-2.6 12-8.1 12-15.3V6.5L16 2Z" fill="currentColor" opacity=".18" />
+        <path d="M16 2 4 6.5v8.2c0 7.2 4.8 12.7 12 15.3 7.2-2.6 12-8.1 12-15.3V6.5L16 2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+        <path d="M14 9.5h4v4.5h4.5v4H18v4.5h-4V18H9.5v-4H14V9.5Z" fill="currentColor" />
+      </svg>
+      <span>MedLeak<b>Check</b></span>
+    </a>
+    <nav aria-label="Main">
+      <a routerLink="/" routerLinkActive="on" [routerLinkActiveOptions]="{ exact: true }">Check my data</a>
+      <a routerLink="/incidents" routerLinkActive="on">Leak catalogue</a>
+      <a routerLink="/how-it-works" routerLinkActive="on">How it works</a>
+    </nav>
+    <div class="who">
+      @if (session.patient(); as p) {
+        <a routerLink="/results" class="btn btn-sm">My results</a>
+        <span class="hide-sm small">{{ p.first_name }} {{ p.last_name.charAt(0) }}.</span>
+        <button class="btn btn-sm btn-ghost" (click)="signOut()">Sign out</button>
+      }
+    </div>
+  </div>
+</header>
+<main id="main"><router-outlet /></main>
+<footer class="foot no-print">
+  <div class="container">
+    <p><strong>Demo notice.</strong> MedLeakCheck is a hypothetical service. All people, medical records and leaks shown here are <strong>synthetic</strong>; the risk model is an illustrative heuristic, not a validated assessment.</p>
+    <p class="muted small">Part of the MedLeakCheck demo: Check (web) · Console (dashboard) · Record (Android).</p>
+  </div>
+</footer>
+<ms-toasts />

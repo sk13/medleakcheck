@@ -1,0 +1,274 @@
+{
+    "patients": 12,
+    "incidents": 6,
+    "records_total": 661,
+    "exposed_patients": 9,
+    "exposed_records": 144,
+    "identified_incidents": 5,
+    "pseudonymised_incidents": 1,
+    "active_consents": 3,
+    "by_source": [
+        {
+            "source_id": "SRC-HOSP",
+            "name": "St. Marien Klinikum",
+            "incidents": 1,
+            "exposed_patients": 3,
+            "exposed_records": 18
+        },
+        {
+            "source_id": "SRC-LAB",
+            "name": "LabNord Diagnostics",
+            "incidents": 1,
+            "exposed_patients": 3,
+            "exposed_records": 16
+        },
+        {
+            "source_id": "SRC-GP",
+            "name": "Praxis Dr. Vogel",
+            "incidents": 0,
+            "exposed_patients": 0,
+            "exposed_records": 0
+        },
+        {
+            "source_id": "SRC-WEAR",
+            "name": "FitBand Cloud",
+            "incidents": 1,
+            "exposed_patients": 3,
+            "exposed_records": 42
+        },
+        {
+            "source_id": "SRC-INS",
+            "name": "BKK Nordlicht",
+            "incidents": 1,
+            "exposed_patients": 3,
+            "exposed_records": 18
+        },
+        {
+            "source_id": "SRC-PHARM",
+            "name": "ApoDirekt",
+            "incidents": 1,
+            "exposed_patients": 2,
+            "exposed_records": 30
+        },
+        {
+            "source_id": "SRC-REG",
+            "name": "DIAB-NET Research Registry",
+            "incidents": 1,
+            "exposed_patients": 2,
+            "exposed_records": 27
+        }
+    ],
+    "by_category": [
+        {
+            "category": "lab_results",
+            "label": "Laboratory results",
+            "group": "clinical",
+            "exposed_records": 34,
+            "exposed_patients": 4
+        },
+        {
+            "category": "medications",
+            "label": "Medications",
+            "group": "clinical",
+            "exposed_records": 34,
+            "exposed_patients": 4
+        },
+        {
+            "category": "wearable_activity",
+            "label": "Activity & sleep",
+            "group": "wearable",
+            "exposed_records": 18,
+            "exposed_patients": 3
+        },
+        {
+            "category": "wearable_heart",
+            "label": "Heart rate & ECG",
+            "group": "wearable",
+            "exposed_records": 18,
+            "exposed_patients": 3
+        },
+        {
+            "category": "claims",
+            "label": "Billing & claims",
+            "group": "administrative",
+            "exposed_records": 18,
+            "exposed_patients": 3
+        },
+        {
+            "category": "documents",
+            "label": "Doctor's letters & notes",
+            "group": "clinical",
+            "exposed_records": 7,
+            "exposed_patients": 3
+        },
+        {
+            "category": "diagnoses",
+            "label": "Diagnoses",
+            "group": "clinical",
+            "exposed_records": 6,
+            "exposed_patients": 5
+        },
+        {
+            "category": "location",
+            "label": "Location history",
+            "group": "wearable",
+            "exposed_records": 6,
+            "exposed_patients": 2
+        },
+        {
+            "category": "imaging",
+            "label": "Imaging reports",
+            "group": "clinical",
+            "exposed_records": 4,
+            "exposed_patients": 3
+        },
+        {
+            "category": "procedures",
+            "label": "Procedures & surgeries",
+            "group": "clinical",
+            "exposed_records": 3,
+            "exposed_patients": 3
+        },
+        {
+            "category": "genetic",
+            "label": "Genetic data",
+            "group": "sensitive",
+            "exposed_records": 3,
+            "exposed_patients": 2
+        }
+    ],
+    "by_level": {
+        "none": 3,
+        "low": 0,
+        "moderate": 2,
+        "high": 3,
+        "critical": 4
+    },
+    "by_month": [
+        {
+            "month": "2023-03",
+            "incidents": 1,
+            "exposed_records": 18
+        },
+        {
+            "month": "2024-01",
+            "incidents": 1,
+            "exposed_records": 16
+        },
+        {
+            "month": "2024-08",
+            "incidents": 1,
+            "exposed_records": 42
+        },
+        {
+            "month": "2025-02",
+            "incidents": 1,
+            "exposed_records": 27
+        },
+        {
+            "month": "2025-06",
+            "incidents": 1,
+            "exposed_records": 18
+        },
+        {
+            "month": "2026-09",
+            "incidents": 1,
+            "exposed_records": 30
+        }
+    ],
+    "top_patients": [
+        {
+            "id": "P-1001",
+            "name": "Lena Hoffmann",
+            "age": 35,
+            "sex": "female",
+            "city": "Hamburg",
+            "insurance_id": "SYN-10016830",
+            "tags": [
+                "3 leaks",
+                "pseudonymised data",
+                "wearable"
+            ],
+            "incidents": 3,
+            "records_total": 77,
+            "records_leaked": 29,
+            "exposure_index": 96,
+            "level": "critical"
+        },
+        {
+            "id": "P-1005",
+            "name": "Helga Schneider",
+            "age": 77,
+            "sex": "female",
+            "city": "Dresden",
+            "insurance_id": "SYN-10052245",
+            "tags": [
+                "3 leaks",
+                "hospital leak"
+            ],
+            "incidents": 3,
+            "records_total": 96,
+            "records_leaked": 39,
+            "exposure_index": 93,
+            "level": "critical"
+        },
+        {
+            "id": "P-1002",
+            "name": "Markus Weber",
+            "age": 58,
+            "sex": "male",
+            "city": "M\u00fcnchen",
+            "insurance_id": "SYN-10028570",
+            "tags": [
+                "hospital leak",
+                "insurer leak"
+            ],
+            "incidents": 2,
+            "records_total": 68,
+            "records_leaked": 11,
+            "exposure_index": 87,
+            "level": "critical"
+        },
+        {
+            "id": "P-1010",
+            "name": "David Fischer",
+            "age": 68,
+            "sex": "male",
+            "city": "N\u00fcrnberg",
+            "insurance_id": "SYN-10103450",
+            "tags": [
+                "2 leaks"
+            ],
+            "incidents": 2,
+            "records_total": 59,
+            "records_leaked": 16,
+            "exposure_index": 86,
+            "level": "critical"
+        },
+        {
+            "id": "P-1006",
+            "name": "Tobias Nowak",
+            "age": 47,
+            "sex": "male",
+            "city": "Stuttgart",
+            "insurance_id": "SYN-10062515",
+            "tags": [
+                "genetic leak",
+                "rare disease"
+            ],
+            "incidents": 1,
+            "records_total": 42,
+            "records_leaked": 6,
+            "exposure_index": 72,
+            "level": "high"
+        }
+    ],
+    "recent_activity": [
+        {
+            "ts": "2026-11-28T17:15:16.900829",
+            "actor": "system",
+            "action": "reset",
+            "details": "Demo data re-generated from seed"
+        }
+    ]
+}

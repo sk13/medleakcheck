@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MedLeakCheck Record</string>
+
+    <!-- General -->
+    <string name="back">Back</string>
+    <string name="cancel">Cancel</string>
+    <string name="change">Change</string>
+    <string name="close">Close</string>
+    <string name="ok">OK</string>
+    <string name="retry">Retry</string>
+    <string name="refresh">Refresh</string>
+    <string name="loading">Loading</string>
+    <string name="view">View</string>
+    <string name="see_all">See all</string>
+    <string name="expand">Expand</string>
+    <string name="collapse">Collapse</string>
+    <string name="apply">Apply</string>
+    <string name="continue_label">Continue</string>
+    <string name="settings">Settings</string>
+    <string name="optional">Optional</string>
+    <string name="required">Required</string>
+    <string name="disclaimer_synthetic">All people, data and leaks in this demo are synthetic. The risk model is an illustrative heuristic, not a validated assessment.</string>
+    <string name="about_version">MedLeakCheck Record, version %1$s</string>
+
+    <!-- Errors -->
+    <string name="error_title">Something went wrong</string>
+    <string name="error_network">Cannot reach the server. Check the server address and your connection.</string>
+    <string name="error_session_expired">Your session expired. Please sign in again.</string>
+    <string name="error_unexpected">Unexpected answer from the server.</string>
+
+    <!-- Login, PIN, server -->
+    <string name="login_subtitle">Sign in with your (simulated) health ID</string>
+    <string name="login_choose_person">Choose a demo person</string>
+    <string name="persona_age_city">%1$d years, %2$s</string>
+    <string name="sign_in">Sign in</string>
+    <string name="sign_out">Sign out</string>
+    <string name="signed_in_as">Signed in as %1$s</string>
+    <string name="pin_title">Sign in as %1$s</string>
+    <string name="pin_login_message">Enter your 4-digit PIN to sign in.</string>
+    <string name="pin_label">PIN</string>
+    <string name="pin_hint">Demo PIN: 1234 (any 4 digits work)</string>
+    <string name="use_fingerprint">Use fingerprint (simulated)</string>
+    <string name="server_url">Server address</string>
+    <string name="server_url_hint">Emulator: http://10.0.2.2:8000. Phone on the same network: http://COMPUTER-IP:8000</string>
+    <string name="server_url_invalid">Enter a valid address, for example http://10.0.2.2:8000</string>
+    <string name="save_and_reload">Save and reload</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_record">Record</string>
+    <string name="nav_research">Research</string>
+    <string name="nav_privacy">Privacy</string>
+    <string name="record">Record</string>
+    <string name="research">Research</string>
+
+    <!-- Risk levels, sensitivity, trend -->
+    <string name="risk_low">Low</string>
+    <string name="risk_moderate">Moderate</string>
+    <string name="risk_high">High</string>
+    <string name="risk_critical">Very high</string>
+    <string name="risk_chip_description">Risk level: %1$s</string>
+    <string name="severity_format">%1$s severity</string>
+    <string name="sensitivity_low">Low sensitivity</string>
+    <string name="sensitivity_medium">Medium sensitivity</string>
+    <string name="sensitivity_high">High sensitivity</string>
+    <string name="sensitivity_very_high">Very high sensitivity</string>
+    <string name="gauge_description">Risk score %1$d out of 100, %2$s</string>
+    <string name="gauge_scale">of 100</string>
+    <string name="score_of_100">%1$d / 100</string>
+    <string name="leaked">Leaked</string>
+    <string name="leaked_count">%1$d leaked</string>
+    <string name="trend_up">Risk went up</string>
+    <string name="trend_down">Risk went down</string>
+    <string name="trend_same">Risk unchanged</string>
+    <string name="crowd_one">Only about 1 person would fit this profile</string>
+    <string name="crowd_many">About %1$s people would fit this profile</string>
+
+    <!-- Home -->
+    <string name="home_greeting">Hello, %1$s</string>
+    <string name="home_greeting_anonymous">Hello</string>
+    <string name="home_subtitle">Your health record at a glance</string>
+    <string name="home_leak_status">Leak status</string>
+    <string name="home_checking_leaks">Checking for leaks…</string>
+    <string name="home_no_leaks">No known leaks</string>
+    <string name="home_exposure_index">Exposure index %1$d of 100</string>
+    <string name="home_tap_privacy">Tap for the full privacy report</string>
+    <string name="home_no_new_alerts">No unread alerts.</string>
+    <string name="home_more_alerts">+ %1$d more unread alerts</string>
+    <string name="home_studies_hint">Research studies ask for data from your record. See what each one would mean for you.</string>
+    <string name="home_your_record">Your record</string>
+    <plurals name="home_leaks_count">
+        <item quantity="one">Your data appears in %1$d leak</item>
+        <item quantity="other">Your data appears in %1$d leaks</item>
+    </plurals>
+    <plurals name="home_studies_count">
+        <item quantity="one">%1$d study would like your data</item>
+        <item quantity="other">%1$d studies would like your data</item>
+    </plurals>
+
+    <!-- Record -->
+    <string name="group_identity">Identity &amp; contact</string>
+    <string name="group_demographic">Demographics</string>
+    <string name="group_clinical">Clinical record</string>
+    <string name="group_administrative">Insurance &amp; lifestyle</string>
+    <string name="group_sensitive">Especially sensitive</string>
+    <string name="group_wearable">Wearables &amp; sensors</string>
+    <string name="record_empty">Your record is empty.</string>
+    <string name="category_empty">No records in this category.</string>
+    <string name="record_date_source">%1$s - %2$s</string>
+    <string name="record_leak_warning_title">Leaked</string>
+    <string name="record_leak_warning">This record was part of: %1$s (%2$s)</string>
+    <string name="record_leak_warning_unknown">This record is part of a known leak.</string>
+    <string name="record_date">Date</string>
+    <string name="record_custodian">Custodian (source)</string>
+    <string name="record_category">Category</string>
+    <string name="record_meta">Details</string>
+    <string name="record_id">Record ID</string>
+    <plurals name="records_count">
+        <item quantity="one">%1$d record</item>
+        <item quantity="other">%1$d records</item>
+    </plurals>
+    <plurals name="record_summary">
+        <item quantity="one">%1$d record, %2$d of them leaked</item>
+        <item quantity="other">%1$d records, %2$d of them leaked</item>
+    </plurals>
+
+    <!-- Alerts -->
+    <string name="alerts">Alerts</string>
+    <string name="alerts_empty">No alerts yet. You will be notified here when your data shows up in a new leak or when the risk of a consent increases.</string>
+    <string name="alert_new">New</string>
+    <string name="mark_all_read">Mark all read</string>
+    <string name="snackbar_new_alert">New alert: %1$s</string>
+    <plurals name="snackbar_new_alerts">
+        <item quantity="one">%1$d new alert</item>
+        <item quantity="other">%1$d new alerts</item>
+    </plurals>
+    <plurals name="alerts_unread_description">
+        <item quantity="one">Alerts, %1$d unread</item>
+        <item quantity="other">Alerts, %1$d unread</item>
+    </plurals>
+
+    <!-- Research: studies -->
+    <string name="tab_studies">Studies</string>
+    <string name="tab_consents">My consents</string>
+    <string name="studies_empty">There are no studies at the moment.</string>
+    <string name="studies_intro">These studies would like to use data from your record. The risk shown is for the minimum request (required data only) and takes your leaks into account.</string>
+    <string name="your_risk_minimum">Your risk (minimum request)</string>
+    <string name="risk_checking">Checking your risk</string>
+    <string name="risk_unavailable_retry">Risk unavailable - tap to retry</string>
+    <string name="risk_without_leaks_hint">Would be %1$s without your leaks.</string>
+    <string name="risk_without_leaks_score">Without your leaks: %1$d of 100 (%2$s)</string>
+    <string name="required_count">%1$d required</string>
+    <plurals name="data_types_count">
+        <item quantity="one">%1$d data type</item>
+        <item quantity="other">%1$d data types</item>
+    </plurals>
+    <string name="study">Study</string>
+    <string name="study_pi">Principal investigator: %1$s</string>
+    <string name="study_already_consented">You already consented to this study. Withdraw it in My consents to change the scope.</string>
+    <string name="study_your_risk">Your personal risk</string>
+    <string name="study_minimum_explainer">This is the risk of the minimum request (required items only). In the next steps you decide what to share and see the risk update.</string>
+    <string name="study_purpose">Purpose</string>
+    <string name="study_facts">Facts</string>
+    <string name="study_duration">Duration</string>
+    <string name="study_retention">Retention</string>
+    <string name="study_participants">Participants wanted</string>
+    <string name="study_protection">Data protection</string>
+    <string name="study_pseudonymisation">Pseudonymisation</string>
+    <string name="study_safeguards">Safeguards</string>
+    <string name="study_third_party">Sharing with third parties</string>
+    <string name="study_no_third_party">No sharing with third parties.</string>
+    <string name="study_legal_basis">Legal basis</string>
+    <string name="study_ethics">Ethics vote</string>
+    <string name="study_requested">Data requested</string>
+    <string name="review_data_request">Review data request</string>
+    <string name="see_my_consent">See my consent</string>
+    <plurals name="years">
+        <item quantity="one">%1$d year</item>
+        <item quantity="other">%1$d years</item>
+    </plurals>
+    <plurals name="months">
+        <item quantity="one">%1$d month</item>
+        <item quantity="other">%1$d months</item>
+    </plurals>
+
+    <!-- Research: consent flow -->
+    <string name="consent_title">Consent: %1$s</string>
+    <string name="consent_title_generic">Consent</string>
+    <string name="step1_label">Choose</string>
+    <string name="step2_label">Your risk</string>
+    <string name="step3_label">Decide</string>
+    <string name="step_description">Step %1$d of %2$d: %3$s</string>
+    <string name="live_risk_title">Your risk if you take part</string>
+    <string name="live_risk_calculating">Calculating your risk…</string>
+    <string name="step1_intro">Choose what you want to share. Required items are needed for this study. Optional items stay switched off until you turn them on. The risk above updates with every change.</string>
+    <string name="why_needed">Why it is needed: %1$s</string>
+    <string name="required_explainer">Needed for the study. You cannot take part without it.</string>
+    <string name="share_this_item">Share this item</string>
+    <string name="no_data_in_category">You have no data in this category.</string>
+    <string name="granularity">How detailed?</string>
+    <string name="granularity_fixed">Only available as: %1$s</string>
+    <string name="will_share">Will share: %1$s</string>
+    <string name="already_leaked">This data has already leaked.</string>
+    <string name="already_leaked_in">Already leaked in %1$s (%2$s)</string>
+    <plurals name="already_leaked_in_more">
+        <item quantity="one">Already leaked in %1$s (%2$s) and %3$d more leak</item>
+        <item quantity="other">Already leaked in %1$s (%2$s) and %3$d more leaks</item>
+    </plurals>
+    <string name="partly_leaked">Partly leaked: about %1$d%% of your records in this category.</string>
+
+    <string name="improvement_title">Suggestion applied</string>
+    <string name="improvement_text">Your risk dropped from %1$d to %2$d (-%3$d points).</string>
+    <string name="compare_without">If none of your data had leaked</string>
+    <string name="compare_with">With your leaks</string>
+    <string name="delta_up">+%1$d points because of your earlier leaks</string>
+    <string name="delta_none">Your earlier leaks do not change this risk.</string>
+    <string name="crowd_title">How many people look like you?</string>
+    <string name="crowd_without">Without your leaks: %1$s.</string>
+    <string name="crowd_with">With your leaks: %1$s.</string>
+    <string name="crowd_bits_explainer">To single you out among %1$s people an attacker needs about %2$s bits of information. The requested data alone carries about %3$s bits; together with what already leaked it carries about %4$s bits.</string>
+    <string name="drivers_title">Why is the risk like this?</string>
+    <string name="drivers_none">No special risk drivers for this selection.</string>
+    <string name="incident_chip">%1$s (%2$s)</string>
+    <string name="suggestions_title">How to lower your risk</string>
+    <string name="suggestions_intro">Each suggestion was recalculated by the server with your leaks. Tap Apply to try it.</string>
+    <string name="suggestions_none">There is no further way to lower this risk.</string>
+    <string name="suggestion_result">From %1$d to %2$d (-%3$d points)</string>
+    <string name="how_title">How is this calculated?</string>
+    <string name="how_crowd">Re-identification: about 26 bits of information single out one person among 83 million. Every data type carries a number of bits that depends on how detailed it is (a birth year about 6.5 bits, an exact birth date about 14.8 bits). A pseudonymised study record can only be traced back to you if an attacker can match it against something they already hold, which means data that has leaked. Matching leaked categories add their bits, scaled by how much of your data leaked and how well the values match. The crowd you hide in is the population divided by two to the power of these bits.</string>
+    <string name="how_harm">Harm: sensitive categories (diagnoses, mental health, genetic data) count more, coarser data counts less. Combination rules add points when leaked and newly shared data reinforce each other, for example when your name is attached to the data, or when birth date, postcode and sex are all known. Every rule that fired is listed above as a risk driver.</string>
+    <string name="how_overall">Overall risk is the square root of (re-identification score times harm score), from 0 to 100: Low 0-24, Moderate 25-49, High 50-74, Very high 75-100. The calculation runs twice: as if nothing had leaked, and with the leaks known today. The difference is what your leaks add.</string>
+    <string name="how_leaks">Suggestions re-run the same calculation with a coarser level or without an optional item, so the new score you see is calculated, not guessed.</string>
+    <string name="how_limits">Limits: this is an illustrative, explainable heuristic, not a validated model. The population is fixed, there is no decay over time, categories are treated independently and nothing is known about a real attacker.</string>
+
+    <string name="step3_intro">Check what exactly will be shared with %1$s.</string>
+    <string name="summary_shared">What will be shared</string>
+    <string name="conditions_title">Study conditions</string>
+    <string name="conditions_withdrawal">Withdrawal</string>
+    <string name="conditions_withdrawal_text">You can withdraw your consent at any time under Research, My consents.</string>
+    <string name="ack_title">Your confirmation</string>
+    <string name="ack_understand">I understand the risk of sharing this data.</string>
+    <string name="ack_understand_strong">I understand that this is a %1$s risk for me.</string>
+    <string name="give_consent">Give consent</string>
+    <string name="decline">Decline</string>
+    <string name="declined_message">You declined. Nothing was shared.</string>
+    <string name="confirm_title">Confirm your identity</string>
+    <string name="confirm_message">Simulated device check: confirm with your fingerprint or your 4-digit PIN to store your consent.</string>
+    <string name="confirm_action">Confirm</string>
+    <string name="consent_failed_title">Consent could not be saved</string>
+    <string name="consent_already_title">Already consented</string>
+    <string name="consent_already_given">You already gave consent to this study. Withdraw it first in My consents if you want to change the scope.</string>
+    <string name="success_title">Consent given</string>
+    <string name="success_text">You now take part in %1$s. You can withdraw at any time in My consents.</string>
+    <string name="success_risk_title">Your risk at the time of consent</string>
+    <string name="success_watch_hint">This is a high risk. MedLeakCheck keeps checking this consent and alerts you if it increases. You can withdraw at any time.</string>
+    <string name="success_monitor_hint">MedLeakCheck keeps checking this consent and alerts you if the risk increases.</string>
+    <string name="go_to_consents">Go to My consents</string>
+    <string name="back_to_studies">Back to studies</string>
+
+    <!-- Research: my consents -->
+    <string name="consents_empty">You have not given any consent yet. Open a study under Studies to review its data request.</string>
+    <string name="status_active">Active</string>
+    <string name="status_withdrawn">Withdrawn</string>
+    <string name="consent_granted_on">Granted on %1$s</string>
+    <string name="consent_granted_withdrawn">Granted on %1$s, withdrawn on %2$s</string>
+    <string name="consent_risk_up_title">Your risk went up</string>
+    <string name="consent_risk_up_text">The risk of this consent has increased since you gave it.</string>
+    <plurals name="consent_risk_up_leaks">
+        <item quantity="one">%1$d new leak since you consented makes your data easier to link to you.</item>
+        <item quantity="other">%1$d new leaks since you consented make your data easier to link to you.</item>
+    </plurals>
+    <string name="risk_at_consent">At consent</string>
+    <string name="risk_now">Now</string>
+    <string name="new_leaks_since">New leaks since you consented</string>
+    <string name="withdraw">Withdraw</string>
+    <string name="withdraw_title">Withdraw consent?</string>
+    <string name="withdraw_message">Withdraw your consent to %1$s? The study will not receive further data from you. To take part again you have to give consent again.</string>
+    <string name="consent_withdrawn_message">Consent withdrawn: %1$s</string>
+
+    <!-- Privacy -->
+    <string name="privacy_exposure_index">Exposure index</string>
+    <string name="privacy_timeline">Exposure over time</string>
+    <string name="privacy_timeline_hint">Every leak lifts your exposure index.</string>
+    <string name="timeline_description">Exposure index over time. %1$d leaks: the first brought it to %2$d, the latest to %3$d out of 100.</string>
+    <string name="privacy_incidents">Leaks that include you</string>
+    <string name="privacy_linkage">Can pseudonymised leaks be traced to you?</string>
+    <string name="privacy_insights">Combination effects</string>
+    <string name="privacy_actions">What you can do</string>
+    <string name="privacy_note">Synthetic demo data. Risk numbers are illustrative.</string>
+    <string name="stat_leaks">Leaks</string>
+    <string name="stat_named">With your name</string>
+    <string name="stat_pseudonymised">Pseudonymised</string>
+    <string name="stat_data_types">Data types</string>
+    <string name="stat_records">Records leaked</string>
+    <string name="stat_period">First leak %1$s, latest %2$s</string>
+    <string name="incident_source">%1$s - %2$s</string>
+    <string name="incident_dates">Breach %1$s, discovered %2$s</string>
+    <string name="incident_named">Contains your name</string>
+    <string name="incident_pseudonymised">Pseudonymised</string>
+    <string name="incident_impact">Impact %1$d/100</string>
+    <string name="incident_published">Published: %1$s</string>
+    <string name="incident_meaning">What it means for you</string>
+    <string name="incident_identity_fields">Identity details in the file</string>
+    <string name="incident_your_data">Your data in this leak</string>
+    <string name="identifier_format">%1$s (%2$s)</string>
+    <string name="records_of_total">%1$d of %2$d records</string>
+    <string name="linkage_linkable">Traceable to you</string>
+    <string name="linkage_possible">Possibly traceable</string>
+    <string name="linkage_unlikely">Unlikely to be traced</string>
+    <string name="linkage_shared">Shared details</string>
+    <string name="linkage_with">Matched with</string>
+    <string name="linkage_explainer">Why this matters: a pseudonymised leak does not contain your name. But if its details (for example birth year, region, diagnoses) also appear in a leak that does contain your name, the two files can be matched, and the pseudonym can be traced back to you.</string>
+    <string name="priority_format">Priority %1$d</string>
+</resources>

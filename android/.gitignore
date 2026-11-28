@@ -1,0 +1,14 @@
+# Gradle / Android build output
+build/
+.gradle/
+.kotlin/
+local.properties
+*.iml
+.idea/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Built APKs are produced by build-apk.sh
+dist/*.apk
+app/src/test/snapshots/

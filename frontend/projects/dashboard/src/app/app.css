@@ -1,0 +1,20 @@
+:host { display: grid; grid-template-columns: 232px 1fr; min-height: 100vh; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--surface); padding: 8px 12px; border-radius: 8px; z-index: 100; }
+.skip:focus { left: 8px; }
+.side { background: linear-gradient(180deg, #0b2a43 0%, #0a2238 100%); color: #cfe0ee; display: flex; flex-direction: column; gap: 18px; padding: 18px 14px; position: sticky; top: 0; height: 100vh; }
+.brand { display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 600; font-size: 1.08rem; padding: 4px 8px; }
+.brand:hover { text-decoration: none; }
+.brand b { color: #ff9b9b; font-weight: 800; }
+nav { display: grid; gap: 2px; }
+nav a { display: flex; align-items: center; gap: 10px; color: #cfe0ee; padding: 10px 12px; border-radius: 10px; font-weight: 600; }
+nav a:hover { background: rgba(255, 255, 255, 0.08); text-decoration: none; color: #fff; }
+nav a.on { background: rgba(255, 138, 138, 0.18); color: #fff; box-shadow: inset 3px 0 0 #ff8a8a; }
+.foot { margin-top: auto; display: grid; gap: 8px; font-size: 0.85rem; padding: 0 8px; }
+.foot a { color: #9fd3ea; }
+.demo { background: rgba(255, 255, 255, 0.08); border-radius: 8px; padding: 6px 10px; font-weight: 600; }
+main { padding: 26px clamp(16px, 3vw, 36px) 60px; min-width: 0; }
+@media (max-width: 860px) {
+  :host { grid-template-columns: 1fr; }
+  .side { position: static; height: auto; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 12px; }
+  nav { display: flex; flex-wrap: wrap; } .foot { display: none; }
+}

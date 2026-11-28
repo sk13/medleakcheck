@@ -1,0 +1,29 @@
+# MedLeakCheck demo stack:  docker compose up --build
+#   API        http://localhost:8000   (Swagger UI at /docs)
+#   Check      http://localhost:8080   (web app for people: "Have my medical data been leaked?")
+#   Console    http://localhost:8081   (dashboard for staff: mark data as leaked)
+# The Android app ("MedLeakCheck Record") is built separately: see android/README.md
+name: medleakcheck
+services:
+  backend:
+    build: ./backend
+    ports: ["8000:8000"]
+    volumes: ["medleakcheck-data:/data"]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/api/health')"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+  web:
+    build: { context: ./frontend, args: { PROJECT: web } }
+    ports: ["8080:80"]
+    depends_on: [backend]
+    restart: unless-stopped
+  dashboard:
+    build: { context: ./frontend, args: { PROJECT: dashboard } }
+    ports: ["8081:80"]
+    depends_on: [backend]
+    restart: unless-stopped
+volumes:
+  medleakcheck-data:

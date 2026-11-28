@@ -1,0 +1,20 @@
+{
+    "token": "P-1001.90c4eeff3691e0a2be333f8d",
+    "patient": {
+        "id": "P-1001",
+        "insurance_id": "SYN-10016830",
+        "first_name": "Lena",
+        "last_name": "Hoffmann",
+        "name": "Lena Hoffmann",
+        "sex": "female",
+        "birth_date": "1991-04-12",
+        "age": 35,
+        "street": "Bahnhofstra\u00dfe 18",
+        "postal_code": "20359",
+        "city": "Hamburg",
+        "state": "Hamburg",
+        "email": "lena.hoffmann@example.org",
+        "phone": "+49 67 555-4882",
+        "insurer": "BKK Nordlicht"
+    }
+}
