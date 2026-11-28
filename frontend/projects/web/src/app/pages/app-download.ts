@@ -59,8 +59,13 @@ import { AppInfoService } from '../app-info';
               <li><strong>Download the APK on your phone</strong>: open this page on the phone, or copy the file over from your computer.</li>
               <li><strong>Allow the installation.</strong> When Android asks, allow your browser (or file manager) to <em>install unknown apps</em>
                 (<span class="muted">Settings → Apps → Special access → Install unknown apps</span>), then open the downloaded file.</li>
-              <li><strong>Point the app at this server.</strong> On the sign-in screen tap <em>Change</em> next to <em>Server address</em> and enter:
-                <div class="addr" style="margin-top: 6px"><code class="mono">{{ origin }}</code><button class="btn btn-sm" (click)="copy(origin)">Copy</button></div></li>
+              @if (usesDefaultServer) {
+                <li><strong>Nothing to set up.</strong> The app already talks to this server (<span class="mono">{{ origin }}</span>); the address is
+                  shown on the sign-in screen and can be changed there to use another server.</li>
+              } @else {
+                <li><strong>Point the app at this server.</strong> On the sign-in screen tap <em>Change</em> next to <em>Server address</em> and enter:
+                  <div class="addr" style="margin-top: 6px"><code class="mono">{{ origin }}</code><button class="btn btn-sm" (click)="copy(origin)">Copy</button></div></li>
+              }
               <li><strong>Pick a demo person</strong> and any 4-digit PIN (demo hint: 1234). Everything in the app is synthetic.</li>
             </ol>
             <hr class="divider" />
@@ -92,6 +97,8 @@ export class AppDownloadPage implements OnInit {
   protected readonly svc = inject(AppInfoService);
   private readonly toast = inject(ToastService);
   protected readonly origin = location.origin;
+  /** Same address as DEFAULT_SERVER_URL in the Android app (android/.../data/SessionStore.kt): no manual setup needed there. */
+  protected readonly usesDefaultServer = location.origin === 'https://medleakcheck.trustworthy6g.net';
   protected readonly size = fmtBytes;
   protected readonly android = androidVersion;
   protected readonly date = fmtDate;

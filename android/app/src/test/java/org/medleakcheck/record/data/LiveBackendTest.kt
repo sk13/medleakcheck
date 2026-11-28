@@ -11,6 +11,7 @@ import org.junit.Before
 import org.junit.Test
 import org.medleakcheck.record.data.api.ApiClient
 import org.medleakcheck.record.data.api.ApiException
+import org.medleakcheck.record.data.api.BasicAuth
 import org.medleakcheck.record.data.model.Selection
 import org.medleakcheck.record.domain.ConsentSelections
 import org.medleakcheck.record.domain.RiskLevel
@@ -21,6 +22,7 @@ import org.medleakcheck.record.domain.RiskLevel
  *
  *  MEDLEAKCHECK_LIVE_URL=http://localhost:8000      read-only: login, exposure, records, studies, evaluate, consents, alerts
  *  MEDLEAKCHECK_LIVE_WRITE=1                         also gives / withdraws a consent and marks alerts read (mutates the backend!)
+ *  MEDLEAKCHECK_LIVE_USER / MEDLEAKCHECK_LIVE_PASSWORD   HTTP Basic credentials, if the server (reverse proxy) asks for them
  */
 class LiveBackendTest {
     private val baseUrl: String? = System.getenv("MEDLEAKCHECK_LIVE_URL")
@@ -32,7 +34,9 @@ class LiveBackendTest {
 
     @Before fun setUp() {
         assumeTrue("set MEDLEAKCHECK_LIVE_URL to run the live backend check", !baseUrl.isNullOrBlank())
-        repo = RemoteRecordRepository(ApiClient({ baseUrl!! }, { token }, { unauthorized++ }))
+        val user = System.getenv("MEDLEAKCHECK_LIVE_USER").orEmpty()
+        val basic = if (user.isNotBlank()) BasicAuth(user, System.getenv("MEDLEAKCHECK_LIVE_PASSWORD").orEmpty()) else null
+        repo = RemoteRecordRepository(ApiClient({ baseUrl!! }, { token }, { unauthorized++ }, { basic }))
     }
 
     private fun log(msg: String) = println("[live] $msg")

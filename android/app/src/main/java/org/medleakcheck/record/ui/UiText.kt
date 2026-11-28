@@ -29,6 +29,7 @@ fun errorText(t: Throwable): UiText = when (t) {
     is ApiException -> when (t.kind) {
         ApiException.Kind.NETWORK -> UiText.Res(R.string.error_network)
         ApiException.Kind.UNAUTHORIZED -> UiText.Res(R.string.error_session_expired)
+        ApiException.Kind.BASIC_AUTH -> UiText.Res(R.string.error_server_login)
         ApiException.Kind.PARSE -> UiText.Res(R.string.error_unexpected)
         ApiException.Kind.NOT_FOUND, ApiException.Kind.CONFLICT, ApiException.Kind.UNPROCESSABLE, ApiException.Kind.SERVER ->
             UiText.Raw(t.message)

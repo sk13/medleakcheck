@@ -19,6 +19,7 @@ import com.android.resources.Density
 import kotlinx.serialization.decodeFromString
 import org.junit.Rule
 import org.junit.Test
+import org.medleakcheck.record.data.DEFAULT_SERVER_URL
 import org.medleakcheck.record.data.api.ApiJson
 import org.medleakcheck.record.data.model.RiskEvaluation
 import org.medleakcheck.record.domain.ConsentSelections
@@ -87,7 +88,7 @@ class ScreenshotTest {
 
     // ------------------------------------------------------------------------------ screens
     @Test fun login() {
-        snap("login") { LoginContent(LoginUiState(personas = Resource(Samples.personas)), "http://10.0.2.2:8000", {}, {}, {}) }
+        snap("login") { LoginContent(LoginUiState(personas = Resource(Samples.personas)), DEFAULT_SERVER_URL, { _, _ -> }, {}, {}) }
     }
 
     @Test fun home() {

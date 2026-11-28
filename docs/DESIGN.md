@@ -88,10 +88,14 @@ attacker's real capabilities. The purpose is a **consistent, explainable** inter
 |---|---|
 | public | `GET /api/health, /api/meta, /api/incidents[/{id}], /api/stats, /api/studies[/{id}], /api/demo/personas` |
 | auth (simulated) | `POST /api/auth/request-code` → `POST /api/auth/verify` (demo code **123456**), `POST /api/auth/demo-login` |
-| person (Bearer) | `GET /api/me`, `/me/exposure`, `/me/records[?category=]`, `POST /me/studies/{id}/evaluate`, `GET/POST /me/consents`, `POST /me/consents/{id}/withdraw`, `GET /me/alerts`, `POST /me/alerts/{id}/read`, `POST /me/alerts/read-all` |
+| person (`X-Session-Token`, or Bearer) | `GET /api/me`, `/me/exposure`, `/me/records[?category=]`, `POST /me/studies/{id}/evaluate`, `GET/POST /me/consents`, `POST /me/consents/{id}/withdraw`, `GET /me/alerts`, `POST /me/alerts/{id}/read`, `POST /me/alerts/read-all` |
 | console | `GET /api/admin/overview, /patients, /patients/{id}, /incidents[/{id}], /audit`; `POST/PATCH/DELETE /admin/incidents`; `POST /admin/incidents/{id}/exposures` (mark), `/exposures/remove` (retract), `/exposures/bulk` (simulate breach); `POST /admin/patients/{pid}/studies/{sid}/evaluate`; `POST /admin/reset` |
 
 The console endpoints are deliberately unauthenticated in this demo.
+
+The session token travels in the `X-Session-Token` header (the apps do this); `Authorization: Bearer <token>` is accepted as well. The first form
+keeps the `Authorization` header free for **HTTP Basic auth**, which a reverse proxy may put in front of the whole site (see `deploy/README.md`).
+A Basic `Authorization` header that reaches the API is ignored; the Android app has optional "server login" fields for it.
 
 ## 4. User experience
 
@@ -117,7 +121,7 @@ The console endpoints are deliberately unauthenticated in this demo.
 * **Settings**: reset demo data.
 
 ### 4.3 MedLeakCheck Record (Android) – health record with consent to research
-* **Sign in** (simulated health-ID): persona list → PIN (demo 1234). Server URL configurable (emulator default `http://10.0.2.2:8000`).
+* **Sign in** (simulated health-ID): persona list → PIN (demo 1234). Server URL configurable (default `https://medleakcheck.trustworthy6g.net`; local backend e.g. `http://10.0.2.2:8000` in the emulator).
 * **Home**: greeting, **leak status card** (level + count, tap → Privacy), unread alerts, "studies ask for your data", record tiles.
 * **Record**: categories with counts and a *leaked* badge → list → detail (source, date, **"part of leak X"** warning).
 * **Research**: studies list with a personalised risk chip; study detail; **consent flow** in 3 steps:

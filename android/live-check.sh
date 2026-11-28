@@ -7,6 +7,11 @@
 #   ./live-check.sh http://localhost:8010        another backend URL (the container uses the host network)
 #   ./live-check.sh http://localhost:8010 write  ALSO gives + withdraws a consent for the demo person "Jonas" and
 #                                                marks all his alerts read. Mutates the backend: use a throw-away instance!
+#
+# A server behind HTTP Basic auth: export MEDLEAKCHECK_LIVE_USER and MEDLEAKCHECK_LIVE_PASSWORD before the call (the values are
+# handed to the container through the environment, not on the command line), e.g.
+#   read -rs MEDLEAKCHECK_LIVE_PASSWORD; export MEDLEAKCHECK_LIVE_PASSWORD MEDLEAKCHECK_LIVE_USER=staff
+#   ./live-check.sh https://medleakcheck.trustworthy6g.net
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -20,6 +25,7 @@ docker build -q -t "$IMAGE" . > /dev/null
 docker run --rm --network host \
   -e MEDLEAKCHECK_LIVE_URL="$URL" \
   -e MEDLEAKCHECK_LIVE_WRITE="$([ "$WRITE" = "write" ] && echo 1 || echo 0)" \
+  -e MEDLEAKCHECK_LIVE_USER -e MEDLEAKCHECK_LIVE_PASSWORD \
   -e HOST_UID="$(id -u)" -e HOST_GID="$(id -g)" \
   -v "$PWD":/project -v "$VOLUME":/root/.gradle -w /project "$IMAGE" \
   bash -c '

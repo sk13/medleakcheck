@@ -14,6 +14,8 @@ import org.junit.Test
 import org.medleakcheck.record.Samples
 import org.medleakcheck.record.data.api.ApiClient
 import org.medleakcheck.record.data.api.ApiException
+import org.medleakcheck.record.data.api.BasicAuth
+import org.medleakcheck.record.data.api.isValidBasicUsername
 import org.medleakcheck.record.data.api.isValidServerUrl
 import org.medleakcheck.record.data.api.normalizeServerUrl
 import org.medleakcheck.record.data.api.parseErrorDetail
@@ -23,15 +25,18 @@ class ApiClientTest {
     private lateinit var server: MockWebServer
     private var unauthorizedCalls = 0
     private var token: String? = "P-1001.secret"
+    private var basicAuth: BasicAuth? = null
     private lateinit var repo: RemoteRecordRepository
 
     @Before fun setUp() {
         server = MockWebServer().also { it.start() }
         unauthorizedCalls = 0
+        basicAuth = null
         val api = ApiClient(
             baseUrl = { server.url("/").toString().trimEnd('/') },
             token = { token },
             onUnauthorized = { unauthorizedCalls++ },
+            basicAuth = { basicAuth },
         )
         repo = RemoteRecordRepository(api)
     }
@@ -50,19 +55,98 @@ class ApiClientTest {
         }
     }
 
-    @Test fun sendsBearerTokenAndDecodesExposure() = runBlocking {
+    @Test fun sendsSessionTokenHeaderAndDecodesExposure() = runBlocking {
         server.enqueue(json(Samples.text("me_exposure_lena")))
         val report = repo.exposure()
         assertEquals(96, report.exposureIndex)
         val request = server.takeRequest()
         assertEquals("/api/me/exposure", request.path)
-        assertEquals("Bearer P-1001.secret", request.getHeader("Authorization"))
+        assertEquals("P-1001.secret", request.getHeader("X-Session-Token"))
+        // Authorization is left to HTTP Basic auth (and is empty when the server needs none)
+        assertNull(request.getHeader("Authorization"))
     }
 
     @Test fun publicEndpointsSendNoToken() = runBlocking {
         server.enqueue(json(Samples.text("personas")))
         assertEquals(12, repo.personas().size)
+        val request = server.takeRequest()
+        assertNull(request.getHeader("X-Session-Token"))
+        assertNull(request.getHeader("Authorization"))
+    }
+
+    // ----------------------------------------------------------------------------- HTTP Basic auth
+    @Test fun basicAuthGoesIntoAuthorizationOfEveryRequestAndTheTokenStaysSeparate() = runBlocking {
+        basicAuth = BasicAuth("demo", "pä:ss") // UTF-8 and a colon in the password are fine
+        server.enqueue(json(Samples.text("personas")))
+        server.enqueue(json(Samples.text("me_exposure_lena")))
+        repo.personas() // before sign-in: Basic only
+        repo.exposure() // signed in: Basic + session token
+        val expected = "Basic " + java.util.Base64.getEncoder().encodeToString("demo:pä:ss".toByteArray(Charsets.UTF_8))
+        val publicCall = server.takeRequest()
+        assertEquals(expected, publicCall.getHeader("Authorization"))
+        assertNull(publicCall.getHeader("X-Session-Token"))
+        val signedIn = server.takeRequest()
+        assertEquals(expected, signedIn.getHeader("Authorization"))
+        assertEquals("P-1001.secret", signedIn.getHeader("X-Session-Token"))
+    }
+
+    @Test fun credentialChangesApplyToTheNextRequest() = runBlocking {
+        server.enqueue(json(Samples.text("personas")))
+        server.enqueue(json(Samples.text("personas")))
+        basicAuth = BasicAuth("a", "1")
+        repo.personas()
+        basicAuth = null
+        repo.personas()
+        assertEquals("Basic " + java.util.Base64.getEncoder().encodeToString("a:1".toByteArray()), server.takeRequest().getHeader("Authorization"))
         assertNull(server.takeRequest().getHeader("Authorization"))
+    }
+
+    @Test fun basicChallengeIsNotASessionProblem() {
+        server.enqueue(
+            MockResponse().setResponseCode(401).setHeader("WWW-Authenticate", """Basic realm="MedLeakCheck", charset="UTF-8"""")
+                .setBody("<html>Unauthorized</html>"),
+        )
+        val e = failure { repo.exposure() }
+        assertEquals(ApiException.Kind.BASIC_AUTH, e.kind)
+        assertEquals(401, e.httpCode)
+        assertEquals("the person must stay signed in", 0, unauthorizedCalls)
+    }
+
+    @Test fun bearerChallengeStillMeansTheSessionIsGone() {
+        server.enqueue(json("""{"detail":"Invalid token"}""", code = 401).setHeader("WWW-Authenticate", "Bearer"))
+        assertEquals(ApiException.Kind.UNAUTHORIZED, failure { repo.exposure() }.kind)
+        assertEquals(1, unauthorizedCalls)
+    }
+
+    @Test fun credentialsFollowRedirectsOnTheServerHostButNeverLeaveIt() = runBlocking {
+        val loopback = java.net.InetAddress.getByName("127.0.0.1")
+        val first = MockWebServer().also { it.start(loopback, 0) }
+        val sameHost = MockWebServer().also { it.start(loopback, 0) }
+        val otherHost = MockWebServer().also { it.start(loopback, 0) }
+        try {
+            val api = ApiClient({ "http://127.0.0.1:${first.port}" }, { null }, {}, { BasicAuth("demo", "secret") })
+            val auth = "Basic " + java.util.Base64.getEncoder().encodeToString("demo:secret".toByteArray())
+            // same host name, other port (like http -> https): the credentials are sent again
+            first.enqueue(MockResponse().setResponseCode(302).setHeader("Location", "http://127.0.0.1:${sameHost.port}/api/demo/personas"))
+            sameHost.enqueue(json("[]"))
+            api.execute("GET", "/api/demo/personas", null, auth = false)
+            assertEquals(auth, first.takeRequest().getHeader("Authorization"))
+            assertEquals(auth, sameHost.takeRequest().getHeader("Authorization"))
+            // another host name: not a single byte of the credentials goes there
+            first.enqueue(MockResponse().setResponseCode(302).setHeader("Location", "http://localhost:${otherHost.port}/api/demo/personas"))
+            otherHost.enqueue(json("[]"))
+            api.execute("GET", "/api/demo/personas", null, auth = false)
+            assertEquals(auth, first.takeRequest().getHeader("Authorization"))
+            assertNull(otherHost.takeRequest().getHeader("Authorization"))
+        } finally {
+            first.shutdown(); sameHost.shutdown(); otherHost.shutdown()
+        }
+    }
+
+    @Test fun basicAuthDoesNotLeakThePasswordIntoLogs() {
+        assertEquals("BasicAuth(username=demo, password=***)", BasicAuth("demo", "hunter2").toString())
+        assertTrue(isValidBasicUsername("demo"))
+        assertFalse(isValidBasicUsername("de:mo"))
     }
 
     @Test fun demoLoginPostsPatientId() = runBlocking {
@@ -74,6 +158,7 @@ class ApiClientTest {
         assertEquals("/api/auth/demo-login", request.path)
         assertEquals("""{"patient_id":"P-1001"}""", request.body.readUtf8())
         assertNull(request.getHeader("Authorization"))
+        assertNull(request.getHeader("X-Session-Token"))
     }
 
     @Test fun minimumEvaluationSendsEmptyObject() = runBlocking {
@@ -146,6 +231,9 @@ class ApiClientTest {
         assertEquals("http://192.168.1.20:8000", normalizeServerUrl("http://192.168.1.20:8000///"))
         assertEquals("https://example.org", normalizeServerUrl("https://example.org"))
         assertEquals("", normalizeServerUrl("   "))
+        assertEquals("https://medleakcheck.trustworthy6g.net", DEFAULT_SERVER_URL)
+        assertEquals(DEFAULT_SERVER_URL, normalizeServerUrl("$DEFAULT_SERVER_URL/"))
+        assertTrue(isValidServerUrl(DEFAULT_SERVER_URL))
         assertTrue(isValidServerUrl("10.0.2.2:8000"))
         assertFalse(isValidServerUrl(""))
         assertFalse(isValidServerUrl("http://"))

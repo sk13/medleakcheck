@@ -12,8 +12,9 @@ class AppContainer(context: Context) {
     private val api = ApiClient(
         baseUrl = { sessionStore.serverUrl.value },
         token = { sessionStore.session.value?.token },
-        // Any 401 (expired / unknown token) means: back to the login screen.
+        // Any 401 (expired / unknown token) means: back to the login screen. (A 401 asking for HTTP Basic credentials is not one.)
         onUnauthorized = { sessionStore.signOut(expired = true) },
+        basicAuth = { sessionStore.basicAuth.value },
     )
     val repository: RecordRepository = RemoteRecordRepository(api)
 }

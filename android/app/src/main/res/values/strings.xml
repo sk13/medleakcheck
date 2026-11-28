@@ -26,6 +26,7 @@
     <!-- Errors -->
     <string name="error_title">Something went wrong</string>
     <string name="error_network">Cannot reach the server. Check the server address and your connection.</string>
+    <string name="error_server_login">The server asks for a username and password. Enter them (or correct them) under Server address → Change.</string>
     <string name="error_session_expired">Your session expired. Please sign in again.</string>
     <string name="error_unexpected">Unexpected answer from the server.</string>
 
@@ -42,8 +43,14 @@
     <string name="pin_hint">Demo PIN: 1234 (any 4 digits work)</string>
     <string name="use_fingerprint">Use fingerprint (simulated)</string>
     <string name="server_url">Server address</string>
-    <string name="server_url_hint">Emulator: http://10.0.2.2:8000. Phone on the same network: http://COMPUTER-IP:8000</string>
-    <string name="server_url_invalid">Enter a valid address, for example http://10.0.2.2:8000</string>
+    <string name="server_url_hint">Default: https://medleakcheck.trustworthy6g.net. Local backend: http://10.0.2.2:8000 (emulator) or http://COMPUTER-IP:8000 (phone on the same network)</string>
+    <string name="server_url_invalid">Enter a valid address, for example https://medleakcheck.trustworthy6g.net</string>
+    <string name="server_login">Server login (optional)</string>
+    <string name="server_login_username">Username</string>
+    <string name="server_login_password">Password</string>
+    <string name="server_login_hint">Only if the server is protected with HTTP Basic authentication. Leave empty otherwise.</string>
+    <string name="server_login_username_invalid">The username must not contain a colon.</string>
+    <string name="server_login_as">Server login: %1$s</string>
     <string name="save_and_reload">Save and reload</string>
 
     <!-- Navigation -->

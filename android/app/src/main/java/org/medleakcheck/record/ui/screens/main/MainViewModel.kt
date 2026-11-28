@@ -23,6 +23,7 @@ import kotlinx.coroutines.launch
 import org.medleakcheck.record.R
 import org.medleakcheck.record.data.RecordRepository
 import org.medleakcheck.record.data.SessionStore
+import org.medleakcheck.record.data.api.BasicAuth
 import org.medleakcheck.record.data.model.AlertItem
 import org.medleakcheck.record.data.model.Consent
 import org.medleakcheck.record.data.model.ExposureReport
@@ -58,6 +59,7 @@ class MainViewModel(
 
     val session = sessionStore.session
     val serverUrl = sessionStore.serverUrl
+    val basicAuth = sessionStore.basicAuth
 
     private val _exposure = MutableStateFlow(Resource<ExposureReport>(loading = true))
     val exposure: StateFlow<Resource<ExposureReport>> = _exposure.asStateFlow()
@@ -298,8 +300,8 @@ class MainViewModel(
     // ------------------------------------------------------------------------------ session / settings
     fun signOut() = sessionStore.signOut()
 
-    fun setServerUrl(url: String) {
-        sessionStore.setServerUrl(url)
+    fun setServer(url: String, basicAuth: BasicAuth?) {
+        sessionStore.setServer(url, basicAuth)
         if (session.value != null) refresh()
     }
 }

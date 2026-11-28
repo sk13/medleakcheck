@@ -31,6 +31,22 @@ def test_auth_flow(client):
     assert client.get("/api/me", headers={"Authorization": "Bearer abc.def"}).status_code == 401
 
 
+def test_session_token_header_next_to_basic_auth(client):
+    """Behind a reverse proxy with HTTP Basic auth the Authorization header belongs to Basic: the apps send the token in X-Session-Token."""
+    tok = login(client, "P-1001")["Authorization"].split(" ", 1)[1]
+    basic = {"Authorization": "Basic dXNlcjpwYXNz"}  # user:pass, as forwarded by the proxy
+    assert client.get("/api/me", headers={"X-Session-Token": tok}).status_code == 200
+    r = client.get("/api/me", headers={**basic, "X-Session-Token": tok})
+    assert r.status_code == 200 and r.json()["id"] == "P-1001"
+    # X-Session-Token wins over a (stale) Bearer header; Bearer alone keeps working
+    assert client.get("/api/me", headers={"Authorization": f"Bearer {tok}", "X-Session-Token": tok}).status_code == 200
+    # a Basic header alone is not a session: 401 challenging for Bearer, so clients can tell it from the proxy's Basic challenge
+    r = client.get("/api/me", headers=basic)
+    assert r.status_code == 401 and r.headers["www-authenticate"] == "Bearer"
+    assert client.get("/api/me", headers={**basic, "X-Session-Token": "abc.def"}).status_code == 401
+    assert client.get("/api/me", headers={"X-Session-Token": "  "}).status_code == 401
+
+
 def test_me_endpoints(client):
     h = login(client, "P-1001")
     exp = client.get("/api/me/exposure", headers=h).json()

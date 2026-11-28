@@ -2,7 +2,7 @@
     "openapi": "3.1.0",
     "info": {
         "title": "MedLeakCheck API",
-        "description": "\nBackend of the **MedLeakCheck** demo: a hypothetical service that tells people which of their medical data has leaked and what\nthat means for taking part in medical research.\n\n* **Everything is synthetic.** No real person or incident is modelled.\n* `/api/me/*` is used by the web app *MedLeakCheck* and the Android app *MedLeakCheck Record* (Bearer token).\n* `/api/admin/*` is used by the *MedLeakCheck Console* dashboard to mark data as leaked.\n* The risk model (`app/risk.py`) is an illustrative, explainable heuristic - not a validated assessment.\n",
+        "description": "\nBackend of the **MedLeakCheck** demo: a hypothetical service that tells people which of their medical data has leaked and what\nthat means for taking part in medical research.\n\n* **Everything is synthetic.** No real person or incident is modelled.\n* `/api/me/*` is used by the web app *MedLeakCheck* and the Android app *MedLeakCheck Record* (session token in the `X-Session-Token` header, or as a Bearer token).\n* `/api/admin/*` is used by the *MedLeakCheck Console* dashboard to mark data as leaked.\n* The risk model (`app/risk.py`) is an illustrative, explainable heuristic - not a validated assessment.\n",
         "version": "1.0.0"
     },
     "paths": {
@@ -379,6 +379,22 @@
                             ],
                             "title": "Authorization"
                         }
+                    },
+                    {
+                        "name": "x-session-token",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "X-Session-Token"
+                        }
                     }
                 ],
                 "responses": {
@@ -428,6 +444,22 @@
                                 }
                             ],
                             "title": "Authorization"
+                        }
+                    },
+                    {
+                        "name": "x-session-token",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "X-Session-Token"
                         }
                     }
                 ],
@@ -495,6 +527,22 @@
                             ],
                             "title": "Authorization"
                         }
+                    },
+                    {
+                        "name": "x-session-token",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "X-Session-Token"
+                        }
                     }
                 ],
                 "responses": {
@@ -558,6 +606,22 @@
                             ],
                             "title": "Authorization"
                         }
+                    },
+                    {
+                        "name": "x-session-token",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "X-Session-Token"
+                        }
                     }
                 ],
                 "requestBody": {
@@ -617,6 +681,22 @@
                             ],
                             "title": "Authorization"
                         }
+                    },
+                    {
+                        "name": "x-session-token",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "X-Session-Token"
+                        }
                     }
                 ],
                 "responses": {
@@ -667,6 +747,22 @@
                                 }
                             ],
                             "title": "Authorization"
+                        }
+                    },
+                    {
+                        "name": "x-session-token",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "X-Session-Token"
                         }
                     }
                 ],
@@ -736,6 +832,22 @@
                             ],
                             "title": "Authorization"
                         }
+                    },
+                    {
+                        "name": "x-session-token",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "X-Session-Token"
+                        }
                     }
                 ],
                 "responses": {
@@ -784,6 +896,22 @@
                                 }
                             ],
                             "title": "Authorization"
+                        }
+                    },
+                    {
+                        "name": "x-session-token",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "X-Session-Token"
                         }
                     }
                 ],
@@ -838,6 +966,22 @@
                             ],
                             "title": "Authorization"
                         }
+                    },
+                    {
+                        "name": "x-session-token",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "X-Session-Token"
+                        }
                     }
                 ],
                 "responses": {
@@ -889,6 +1033,22 @@
                             ],
                             "title": "Authorization"
                         }
+                    },
+                    {
+                        "name": "x-session-token",
+                        "in": "header",
+                        "required": false,
+                        "schema": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "null"
+                                }
+                            ],
+                            "title": "X-Session-Token"
+                        }
                     }
                 ],
                 "responses": {
@@ -911,6 +1071,68 @@
                                 }
                             }
                         }
+                    }
+                }
+            }
+        },
+        "/api/app/android": {
+            "get": {
+                "tags": [
+                    "app"
+                ],
+                "summary": "Android Info",
+                "description": "Is the Android app bundled here, and which version / size / checksum does it have?",
+                "operationId": "android_info_api_app_android_get",
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AndroidAppInfo"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/downloads/medleakcheck-record.apk": {
+            "get": {
+                "tags": [
+                    "app"
+                ],
+                "summary": "Download Apk",
+                "description": "The debug-signed APK. Sent as an attachment, never compressed, with Range support (resumable downloads).",
+                "operationId": "download_apk_downloads_medleakcheck_record_apk_head",
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/vnd.android.package-archive": {}
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found"
+                    }
+                }
+            },
+            "head": {
+                "tags": [
+                    "app"
+                ],
+                "summary": "Download Apk",
+                "description": "The debug-signed APK. Sent as an attachment, never compressed, with Range support (resumable downloads).",
+                "operationId": "download_apk_downloads_medleakcheck_record_apk_head",
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": {
+                            "application/vnd.android.package-archive": {}
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found"
                     }
                 }
             }
@@ -1753,6 +1975,121 @@
                     "consent_id"
                 ],
                 "title": "AlertOut"
+            },
+            "AndroidAppInfo": {
+                "properties": {
+                    "available": {
+                        "type": "boolean",
+                        "title": "Available",
+                        "description": "False if this deployment does not bundle the Android APK"
+                    },
+                    "filename": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Filename"
+                    },
+                    "download_url": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Download Url",
+                        "description": "Relative URL of the APK (works behind reverse proxies)"
+                    },
+                    "size_bytes": {
+                        "anyOf": [
+                            {
+                                "type": "integer"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Size Bytes"
+                    },
+                    "sha256": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Sha256"
+                    },
+                    "package": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Package"
+                    },
+                    "version_name": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Version Name"
+                    },
+                    "version_code": {
+                        "anyOf": [
+                            {
+                                "type": "integer"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Version Code"
+                    },
+                    "min_sdk": {
+                        "anyOf": [
+                            {
+                                "type": "integer"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Min Sdk"
+                    },
+                    "built_at": {
+                        "anyOf": [
+                            {
+                                "type": "string",
+                                "format": "date-time"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "title": "Built At"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "available"
+                ],
+                "title": "AndroidAppInfo"
             },
             "AuditOut": {
                 "properties": {

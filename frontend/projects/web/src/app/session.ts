@@ -31,7 +31,9 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const session = inject(SessionService);
   const router = inject(Router);
   const token = session.token();
-  const authed = token && req.url.startsWith('/api/me') ? req.clone({ setHeaders: { Authorization: `Bearer ${token}` } }) : req;
+  // X-Session-Token rather than "Authorization: Bearer": behind a reverse proxy with HTTP Basic auth the browser owns the
+  // Authorization header (it would be replaced, and the proxy would answer 401)
+  const authed = token && req.url.startsWith('/api/me') ? req.clone({ setHeaders: { 'X-Session-Token': token } }) : req;
   return next(authed).pipe(
     catchError((e) => {
       if (e instanceof HttpErrorResponse && e.status === 401 && token) { session.end(); router.navigateByUrl('/'); }

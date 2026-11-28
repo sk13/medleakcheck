@@ -47,7 +47,7 @@ The Android app is built in Docker as well (no Android Studio needed), see [`and
 ./android/build-apk.sh          # -> android/dist/medleakcheck-record-debug.apk
 adb install -r android/dist/medleakcheck-record-debug.apk
 ```
-Emulator: the app talks to `http://10.0.2.2:8000` by default. Physical phone: enter `http://<your-computer-ip>:8000` on the app's sign-in screen.
+A fresh install talks to `https://medleakcheck.trustworthy6g.net` by default. To use a local backend, change the server address on the sign-in screen (or under Settings): emulator `http://10.0.2.2:8000`, physical phone `http://<your-computer-ip>:8000`.
 
 Verify the whole stack end-to-end (resets the demo data):
 ```bash
@@ -116,7 +116,7 @@ The generated Apache vhost has one `ProxyPass /` upstream and protects `/console
 ## Development
 
 ```bash
-# backend tests (40)
+# backend tests (41)
 docker build -q -t medleakcheck-backend-dev -f - backend <<< $'FROM python:3.13-slim\nWORKDIR /srv\nCOPY requirements-dev.txt requirements.txt ./\nRUN pip install -r requirements-dev.txt'
 docker run --rm -e PYTHONPATH=/srv -v "$PWD/backend":/srv medleakcheck-backend-dev python -m pytest -q
 

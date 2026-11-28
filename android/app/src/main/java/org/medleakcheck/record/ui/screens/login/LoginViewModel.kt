@@ -10,6 +10,8 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.medleakcheck.record.data.RecordRepository
 import org.medleakcheck.record.data.SessionStore
+import org.medleakcheck.record.data.api.ApiException
+import org.medleakcheck.record.data.api.BasicAuth
 import org.medleakcheck.record.data.model.Persona
 import org.medleakcheck.record.ui.Resource
 import org.medleakcheck.record.ui.UiText
@@ -20,6 +22,8 @@ data class LoginUiState(
     /** Persona currently being signed in (after the PIN dialog). */
     val signingInId: String? = null,
     val signInError: UiText? = null,
+    /** The server (or its reverse proxy) asked for HTTP Basic credentials that are missing or wrong: the login screen opens the server settings. */
+    val serverLoginRequired: Boolean = false,
 )
 
 /** Simulated health-ID login: pick a persona, confirm with a 4-digit PIN (any PIN, demo hint 1234). */
@@ -30,6 +34,7 @@ class LoginViewModel(
     private val _state = MutableStateFlow(LoginUiState())
     val state: StateFlow<LoginUiState> = _state.asStateFlow()
     val serverUrl = sessionStore.serverUrl
+    val basicAuth = sessionStore.basicAuth
     val sessionExpired = sessionStore.sessionExpired
 
     init {
@@ -41,17 +46,18 @@ class LoginViewModel(
         viewModelScope.launch {
             try {
                 val personas = repo.personas()
-                _state.update { it.copy(personas = Resource(personas)) }
+                _state.update { it.copy(personas = Resource(personas), serverLoginRequired = false) }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                _state.update { it.copy(personas = Resource(error = errorText(e))) }
+                val basic = e is ApiException && e.kind == ApiException.Kind.BASIC_AUTH
+                _state.update { it.copy(personas = Resource(error = errorText(e)), serverLoginRequired = basic) }
             }
         }
     }
 
-    fun setServerUrl(url: String) {
-        sessionStore.setServerUrl(url)
+    fun setServer(url: String, basicAuth: BasicAuth?) {
+        sessionStore.setServer(url, basicAuth)
         loadPersonas()
     }
 

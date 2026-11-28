@@ -53,13 +53,25 @@ the landing page and a **Get the app** page (`/app`) with version, size, SHA-256
 * **First build is slow** (several minutes): the Android SDK and the Gradle dependencies are downloaded. Later builds reuse the BuildKit cache
   (cache id `medleakcheck-gradle`) and take about a minute for the Android stage. `--no-android` skips the stage completely.
 * **The APK is debug-signed**: fine for a demo (Android asks the user to allow installing from the browser), not for a store release.
-* The app's default server address is the emulator alias `http://10.0.2.2:8000`; users of the downloaded app enter the site's URL once
-  (shown on the download page). `https://` works too.
+* The app's default server address is `https://medleakcheck.trustworthy6g.net` (the `DEFAULT_SERVER_URL` constant in
+  `android/.../data/SessionStore.kt`). When you host the site under another name, users of the downloaded app enter its URL once on the
+  sign-in screen (shown on the download page). A local backend works too, e.g. `http://10.0.2.2:8000` in the emulator.
 
 ## Two ways to run it
 
 **Staff + public in one place (default).** The Console UI and the staff API (`/api/admin/*`) have no login of their own. The generated
 vhost therefore protects `/console` and `/api/admin` with **Apache Basic auth** (one realm for both, so the browser logs in once).
+
+**Whole site behind Basic auth (a closed demo).** Protect `/` instead of only the staff paths: replace the `LocationMatch` block of the vhost
+by `<Location "/"> … </Location>` with the same `AuthType Basic` lines. Everything keeps working:
+
+* The browser asks for the password once and then sends it with every request, including the web app's API calls.
+* The apps carry the sign-in token in an **`X-Session-Token`** header (not in `Authorization`, which Basic auth owns); the API accepts both.
+* The **Android app** has optional *Server login* fields (username, password) under *Server address → Change* on the sign-in screen and in
+  Settings. It sends them as `Authorization: Basic …` with every request to that server only, and the login screen opens those fields when
+  the server answers `401 WWW-Authenticate: Basic`. An answer like that never signs the person out (only the API's own token errors do).
+* `android/live-check.sh` reads `MEDLEAKCHECK_LIVE_USER` / `MEDLEAKCHECK_LIVE_PASSWORD` for the same purpose.
+* The credentials are stored in the app's private preferences, like the token (demo level; a real app would use the Android Keystore).
 
 **Public "check only" instance:** `scripts/run-without-nginx.sh --no-admin` starts the container with `MEDLEAKCHECK_ADMIN=off`: the staff
 API and the Console are not even present, and the rendered vhost denies those paths as well. Run staff tooling elsewhere, or on a
@@ -78,7 +90,8 @@ Pass `--host` (ServerName) and `--htpasswd` (password file) to the script to ren
 a sub-path: both apps assume they live at `/` (the Console at `/console/`).
 
 ## Android app
-Set the server address on the sign-in screen to the public URL, e.g. `https://medleakcheck.example.org`.
+The app already points at `https://medleakcheck.trustworthy6g.net`. For a deployment under a different name, set the server address on the
+sign-in screen to its public URL, e.g. `https://medleakcheck.example.org` (or change `DEFAULT_SERVER_URL` and rebuild).
 
 ## Updating
 `git pull && scripts/run-without-nginx.sh ...` rebuilds the image and recreates the container; the demo data (Docker volume) and

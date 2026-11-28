@@ -259,10 +259,12 @@ fun MedLeakCheckRoot(container: AppContainer) {
 
     if (showSettings && signedIn) {
         val serverUrl by mainVm.serverUrl.collectAsStateWithLifecycle()
+        val basicAuth by mainVm.basicAuth.collectAsStateWithLifecycle()
         SettingsSheet(
             serverUrl = serverUrl,
+            basicAuth = basicAuth,
             patientName = session?.name,
-            onSaveServer = mainVm::setServerUrl,
+            onSaveServer = mainVm::setServer,
             onSignOut = mainVm::signOut,
             onDismiss = { showSettings = false },
         )

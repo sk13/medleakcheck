@@ -16,4 +16,6 @@
         AuthUserFile "@HTPASSWD@"
         Require valid-user
     </LocationMatch>
+    # A closed demo can protect the WHOLE site instead: use  <Location "/">  with the same four lines. The web app and the Android app
+    # keep working (the session token travels in X-Session-Token, the Authorization header stays free for Basic); see deploy/README.md.
 </VirtualHost>

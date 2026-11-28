@@ -18,6 +18,7 @@ import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.contentOrNull
 import okhttp3.Call
 import okhttp3.Callback
+import okhttp3.Credentials
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
@@ -33,17 +34,50 @@ val ApiJson: Json = Json {
     isLenient = true
 }
 
+/** Header that carries the session token. Not `Authorization`: that one belongs to HTTP Basic auth when the site is protected by it. */
+const val SESSION_TOKEN_HEADER = "X-Session-Token"
+
+/** HTTP Basic credentials for a server (or reverse proxy) that protects the whole site. */
+data class BasicAuth(val username: String, val password: String) {
+    /** Value of the `Authorization` header (the user name and password are encoded as UTF-8, like browsers do). */
+    fun headerValue(): String = Credentials.basic(username, password, Charsets.UTF_8)
+
+    override fun toString() = "BasicAuth(username=$username, password=***)" // never log the password
+}
+
+/** RFC 7617: the user-id must not contain a colon (it separates user-id and password). */
+fun isValidBasicUsername(username: String): Boolean = ':' !in username
+
 /**
- * Thin OkHttp wrapper: builds the URL from the configurable server address, adds the bearer token,
- * maps HTTP errors to [ApiException] and signs the user out on 401. Cancelling the calling coroutine
- * cancels the HTTP call (used to drop stale live-risk evaluations).
+ * Thin OkHttp wrapper: builds the URL from the configurable server address, adds the session token (and, when configured, the
+ * HTTP Basic credentials of the server), maps HTTP errors to [ApiException] and signs the user out on 401. Cancelling the calling
+ * coroutine cancels the HTTP call (used to drop stale live-risk evaluations).
+ *
+ * Basic auth: the credentials go into the `Authorization` header of every request to the configured server host, also after a
+ * redirect on that host (e.g. http -> https), never to another host. A 401 that challenges for Basic comes from the server or its
+ * reverse proxy, not from the session: it becomes [ApiException.Kind.BASIC_AUTH] and does not sign the person out.
  */
 class ApiClient(
     private val baseUrl: () -> String,
     private val token: () -> String?,
     private val onUnauthorized: () -> Unit,
-    private val http: OkHttpClient = defaultHttpClient(),
+    private val basicAuth: () -> BasicAuth? = { null },
+    http: OkHttpClient = defaultHttpClient(),
 ) {
+    private val client: OkHttpClient = http.newBuilder().addNetworkInterceptor { chain ->
+        // a network interceptor sees every hop, including redirects; the host check keeps the credentials from leaving the server
+        val request = chain.request()
+        val auth = basicAuth()
+        val serverHost = normalizeServerUrl(baseUrl()).toHttpUrlOrNull()?.host
+        chain.proceed(
+            if (auth != null && serverHost == request.url.host && request.header("Authorization") == null) {
+                request.newBuilder().header("Authorization", auth.headerValue()).build()
+            } else {
+                request
+            },
+        )
+    }.build()
+
     suspend inline fun <reified T> get(path: String, auth: Boolean = true): T =
         decode(execute("GET", path, null, auth))
 
@@ -71,12 +105,15 @@ class ApiClient(
             val url = (normalizeServerUrl(baseUrl()) + path).toHttpUrlOrNull()
                 ?: throw ApiException(ApiException.Kind.NETWORK, 0, "Invalid server address: ${baseUrl()}")
             val builder = Request.Builder().url(url).header("Accept", "application/json")
-            if (auth) token()?.let { builder.header("Authorization", "Bearer $it") }
+            if (auth) token()?.let { builder.header(SESSION_TOKEN_HEADER, it) }
             builder.method(method, jsonBody?.toRequestBody(JSON_MEDIA))
-            val response = await(http.newCall(builder.build()))
+            val response = await(client.newCall(builder.build()))
             response.use { r ->
                 val text = r.body?.string().orEmpty()
                 if (r.isSuccessful) return@withContext text
+                if (r.code == 401 && r.headers("WWW-Authenticate").any { it.trimStart().startsWith("Basic", ignoreCase = true) }) {
+                    throw ApiException(ApiException.Kind.BASIC_AUTH, 401, "The server asks for a username and password (HTTP Basic)")
+                }
                 val detail = parseErrorDetail(text)
                 val kind = when (r.code) {
                     401 -> ApiException.Kind.UNAUTHORIZED

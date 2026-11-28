@@ -22,6 +22,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -33,6 +34,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.medleakcheck.record.R
+import org.medleakcheck.record.data.api.BasicAuth
 import org.medleakcheck.record.data.model.Persona
 import org.medleakcheck.record.domain.RiskLevel
 import org.medleakcheck.record.ui.UiText
@@ -48,12 +50,14 @@ import org.medleakcheck.record.ui.components.WarningBanner
 fun LoginScreen(vm: LoginViewModel) {
     val state by vm.state.collectAsStateWithLifecycle()
     val serverUrl by vm.serverUrl.collectAsStateWithLifecycle()
+    val basicAuth by vm.basicAuth.collectAsStateWithLifecycle()
     val expired by vm.sessionExpired.collectAsStateWithLifecycle()
     LoginContent(
         state = state,
         serverUrl = serverUrl,
         sessionExpired = expired,
-        onSaveServer = vm::setServerUrl,
+        basicAuth = basicAuth,
+        onSaveServer = vm::setServer,
         onRetry = vm::loadPersonas,
         onSignIn = vm::signIn,
     )
@@ -64,13 +68,16 @@ fun LoginScreen(vm: LoginViewModel) {
 fun LoginContent(
     state: LoginUiState,
     serverUrl: String,
-    onSaveServer: (String) -> Unit,
+    onSaveServer: (String, BasicAuth?) -> Unit,
     onRetry: () -> Unit,
     onSignIn: (Persona) -> Unit,
     sessionExpired: Boolean = false,
+    basicAuth: BasicAuth? = null,
 ) {
     var pinFor by rememberSaveable { mutableStateOf<String?>(null) }
     var showServer by rememberSaveable { mutableStateOf(false) }
+    // the server asks for a username and password: open the place where they are entered
+    LaunchedEffect(state.serverLoginRequired) { if (state.serverLoginRequired) showServer = true }
     val personas = state.personas.data.orEmpty()
 
     Scaffold(containerColor = MaterialTheme.colorScheme.background) { padding ->
@@ -103,12 +110,19 @@ fun LoginContent(
                         Column(Modifier.weight(1f)) {
                             Text(stringResource(R.string.server_url), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             Text(serverUrl, style = MaterialTheme.typography.bodyMedium)
+                            if (basicAuth != null) {
+                                Text(
+                                    stringResource(R.string.server_login_as, basicAuth.username),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
                         }
                         TextButton(onClick = { showServer = !showServer }) {
                             Text(stringResource(if (showServer) R.string.close else R.string.change))
                         }
                     }
-                    if (showServer) ServerUrlEditor(serverUrl, onSave = { onSaveServer(it); showServer = false })
+                    if (showServer) ServerUrlEditor(serverUrl, basicAuth, onSave = { url, auth -> onSaveServer(url, auth); showServer = false })
                 }
             }
             item { Text(stringResource(R.string.login_choose_person), style = MaterialTheme.typography.titleMedium) }

@@ -12,6 +12,9 @@ class ApiException(
         /** 401: token missing/invalid -> the app signs out. */
         UNAUTHORIZED,
 
+        /** 401 challenging for HTTP Basic: the server / its reverse proxy wants (other) credentials. The session stays untouched. */
+        BASIC_AUTH,
+
         /** 404 */
         NOT_FOUND,
 

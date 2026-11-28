@@ -20,6 +20,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import org.medleakcheck.record.BuildConfig
 import org.medleakcheck.record.R
+import org.medleakcheck.record.data.api.BasicAuth
 import org.medleakcheck.record.ui.components.ServerUrlEditor
 
 /** Settings: backend address (emulator vs. phone on the LAN), who is signed in, sign out. */
@@ -27,8 +28,9 @@ import org.medleakcheck.record.ui.components.ServerUrlEditor
 @Composable
 fun SettingsSheet(
     serverUrl: String,
+    basicAuth: BasicAuth?,
     patientName: String?,
-    onSaveServer: (String) -> Unit,
+    onSaveServer: (String, BasicAuth?) -> Unit,
     onSignOut: () -> Unit,
     onDismiss: () -> Unit,
 ) {
@@ -41,7 +43,7 @@ fun SettingsSheet(
             if (patientName != null) {
                 Text(stringResource(R.string.signed_in_as, patientName), style = MaterialTheme.typography.bodyLarge)
             }
-            ServerUrlEditor(serverUrl, onSave = { onSaveServer(it); onDismiss() })
+            ServerUrlEditor(serverUrl, basicAuth, onSave = { url, auth -> onSaveServer(url, auth); onDismiss() })
             HorizontalDivider()
             OutlinedButton(onClick = { onSignOut(); onDismiss() }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.sign_out)) }
             Text(stringResource(R.string.disclaimer_synthetic), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)

@@ -50,11 +50,24 @@ The server address is stored in the app and can be changed on the login screen a
 
 | Where the app runs | Server address |
 |---|---|
-| Android emulator (default) | `http://10.0.2.2:8000` (the emulator's alias for the host's localhost) |
+| Public server (default of a fresh install) | `https://medleakcheck.trustworthy6g.net` |
+| Android emulator, local backend | `http://10.0.2.2:8000` (the emulator's alias for the host's localhost) |
 | Physical phone on the same Wi-Fi / LAN | `http://<host-ip>:8000`, e.g. `http://192.168.1.20:8000`; the host firewall must allow port 8000 |
 | Phone via USB | `adb reverse tcp:8000 tcp:8000`, then `http://localhost:8000` |
 
 The app talks plain HTTP (`usesCleartextTraffic` + `network_security_config.xml`, commented as demo-only). A real health app would use TLS.
+
+### Server behind HTTP Basic auth
+
+If the server, or the reverse proxy in front of it, protects the site with Basic auth (e.g. Apache `AuthType Basic`), enter the credentials under
+**Server address → Change → Server login (optional)**, on the sign-in screen or in Settings. Leave the username empty for a server without it.
+
+* The credentials are sent as `Authorization: Basic …` with every request to the configured server host, also after a redirect on that host
+  (http → https), and never to another host. They are stored in the app's private preferences like the token (demo level).
+* The sign-in token travels in its own header, `X-Session-Token`, because `Authorization` belongs to Basic auth. The backend accepts both.
+* A `401` that challenges for Basic is not a session problem: the app stays signed in and shows "The server asks for a username and password";
+  on the sign-in screen the server settings open by themselves.
+* `./live-check.sh <url>` with `MEDLEAKCHECK_LIVE_USER` / `MEDLEAKCHECK_LIVE_PASSWORD` exported checks such a server end to end.
 
 ## Demo script (about 5 minutes, `../docs/DESIGN.md` section 5)
 

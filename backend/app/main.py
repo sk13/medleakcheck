@@ -31,7 +31,7 @@ Backend of the **MedLeakCheck** demo: a hypothetical service that tells people w
 that means for taking part in medical research.
 
 * **Everything is synthetic.** No real person or incident is modelled.
-* `/api/me/*` is used by the web app *MedLeakCheck* and the Android app *MedLeakCheck Record* (Bearer token).
+* `/api/me/*` is used by the web app *MedLeakCheck* and the Android app *MedLeakCheck Record* (session token in the `X-Session-Token` header, or as a Bearer token).
 * `/api/admin/*` is used by the *MedLeakCheck Console* dashboard to mark data as leaked.
 * The risk model (`app/risk.py`) is an illustrative, explainable heuristic - not a validated assessment.
 """
