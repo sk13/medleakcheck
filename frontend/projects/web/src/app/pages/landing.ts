@@ -4,6 +4,7 @@ import {
   ApiClient, CatChipComponent, IdentBadgeComponent, IncidentPublic, PersonaOut, PublicStats, RequestCodeOut, errorMessage,
   fmtDate, fmtNum, kindIcon,
 } from '@ms/shared';
+import { AppInfoService } from '../app-info';
 import { SessionService } from '../session';
 
 @Component({
@@ -24,6 +25,12 @@ import { SessionService } from '../session';
             <li><span aria-hidden="true">✔</span> Shows what leaked, from where, and what an attacker can do with it</li>
             <li><span aria-hidden="true">✔</span> Spots <em>pseudonymised</em> leaks that can be traced back to you</li>
           </ul>
+          @if (appInfo.info(); as app) {
+            @if (app.available) {
+              <p class="getapp"><a class="btn btn-lg" [href]="app.download_url" [attr.download]="app.filename">📱 Download the Android app</a>
+                <a class="more" routerLink="/app">Install instructions</a></p>
+            }
+          }
         </div>
 
         <div class="check card" id="check">
@@ -125,6 +132,7 @@ export class LandingPage implements OnInit {
   private readonly api = inject(ApiClient);
   private readonly router = inject(Router);
   protected readonly session = inject(SessionService);
+  protected readonly appInfo = inject(AppInfoService);
 
   protected readonly insurance = signal('');
   protected readonly code = signal('');
@@ -143,6 +151,7 @@ export class LandingPage implements OnInit {
   protected millions(n: number) { return n >= 1e6 ? (n / 1e6).toFixed(1) + ' M' : fmtNum(n); }
 
   async ngOnInit() {
+    this.appInfo.load();
     try {
       const [p, s, i] = await Promise.all([this.api.personas(), this.api.stats(), this.api.incidents()]);
       this.personas.set(p); this.stats.set(s); this.incidents.set(i);

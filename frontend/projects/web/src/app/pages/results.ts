@@ -5,6 +5,7 @@ import {
   RiskGaugeComponent, TimelineChartComponent, errorMessage, fmtDate, fmtDateTime, fmtNum, GROUP_LABEL, GROUP_ORDER, kindIcon, levelFor,
   crowdText, pct, sevIcon, sevLevel,
 } from '@ms/shared';
+import { AppInfoService } from '../app-info';
 import { SessionService } from '../session';
 
 @Component({
@@ -17,6 +18,7 @@ import { SessionService } from '../session';
 export class ResultsPage implements OnInit {
   private readonly api = inject(ApiClient);
   private readonly session = inject(SessionService);
+  protected readonly appInfo = inject(AppInfoService);
   private readonly router = inject(Router);
 
   protected readonly report = signal<ExposureReport | null>(null);
@@ -65,6 +67,7 @@ export class ResultsPage implements OnInit {
   private get storeKey() { return `medleakcheck.done.${this.session.patient()?.id}`; }
 
   async ngOnInit() {
+    this.appInfo.load();
     try { this.done.set(JSON.parse(sessionStorage.getItem(this.storeKey) ?? '[]')); } catch { /* ignore */ }
     await this.load();
   }

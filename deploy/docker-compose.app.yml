@@ -1,0 +1,27 @@
+# ONE container: Python API + web app (/) + Console (/console/) + Android app download, no nginx.   Use via:  scripts/run-without-nginx.sh
+# Do not run this next to the default stack (docker-compose.yml) on the same port.
+name: medleakcheck-app
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      args:
+        # 'android-none' = leave the Android app (and its long first build) out; set by scripts/run-without-nginx.sh --no-android
+        ANDROID_STAGE: ${MEDLEAKCHECK_ANDROID_STAGE:-android-apk}
+    # published on loopback by default: only a reverse proxy on this host can reach it (use --bind 0.0.0.0 for direct access)
+    ports: ["${MEDLEAKCHECK_BIND:-127.0.0.1}:${MEDLEAKCHECK_PORT:-8000}:8000"]
+    environment:
+      # signs the demo sign-in tokens; generated into deploy/.env by the script (never commit it)
+      MEDLEAKCHECK_SECRET: ${MEDLEAKCHECK_SECRET:?missing - start the stack with scripts/run-without-nginx.sh, it creates deploy/.env}
+      # 'off' = public "check only" instance: no staff API (/api/admin/*), no Console UI
+      MEDLEAKCHECK_ADMIN: ${MEDLEAKCHECK_ADMIN:-on}
+    volumes: ["medleakcheck-data:/data"]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/api/health')"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+volumes:
+  medleakcheck-data:

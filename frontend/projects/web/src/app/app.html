@@ -15,6 +15,9 @@
       <a routerLink="/how-it-works" routerLinkActive="on">How it works</a>
     </nav>
     <div class="who">
+      @if (appInfo.available()) {
+        <a routerLink="/app" class="btn btn-sm get-app" title="Download the Android app">📱 Get the app</a>
+      }
       @if (session.patient(); as p) {
         <a routerLink="/results" class="btn btn-sm">My results</a>
         <span class="hide-sm small">{{ p.first_name }} {{ p.last_name.charAt(0) }}.</span>

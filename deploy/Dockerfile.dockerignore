@@ -1,0 +1,23 @@
+# applies to `docker build -f deploy/Dockerfile .` (repository root as build context)
+.git
+docs
+scripts
+deploy
+backend/tests
+backend/data
+backend/static
+**/__pycache__
+**/.pytest_cache
+frontend/node_modules
+frontend/dist
+frontend/.angular
+frontend/.npm-cache
+frontend/.vscode
+# the Android stage only needs the sources: no build outputs, caches, screenshots, tests' snapshots or the finished APK
+android/.gradle
+android/.kotlin
+android/build
+android/app/build
+android/dist
+android/docs
+android/app/src/test/snapshots

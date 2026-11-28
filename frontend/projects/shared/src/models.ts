@@ -135,3 +135,9 @@ export interface Overview {
   by_month: { month: string; incidents: number; exposed_records: number }[];
   top_patients: AdminPatientRow[]; recent_activity: AuditOut[];
 }
+
+// ------------------------------------------------------------ Android app download
+export interface AndroidAppInfo {
+  available: boolean; filename: string | null; download_url: string | null; size_bytes: number | null; sha256: string | null;
+  package: string | null; version_name: string | null; version_code: number | null; min_sdk: number | null; built_at: string | null;
+}

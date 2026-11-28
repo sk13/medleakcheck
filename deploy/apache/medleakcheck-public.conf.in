@@ -1,0 +1,15 @@
+# MedLeakCheck behind Apache, PUBLIC "check only" instance (container started with --no-admin: no Console, no staff API).
+# Rendered by scripts/run-without-nginx.sh.   Needs:  a2enmod proxy proxy_http headers
+<VirtualHost *:80>
+    ServerName @HOST@
+
+    ProxyPreserveHost On
+    RequestHeader set X-Forwarded-Proto "http"
+    ProxyPass        / http://@UPSTREAM@/ timeout=60
+    ProxyPassReverse / http://@UPSTREAM@/
+
+    # defence in depth: the staff API does not exist in this mode, but never let it through by accident
+    <LocationMatch "^/(console|api/admin)">
+        Require all denied
+    </LocationMatch>
+</VirtualHost>

@@ -166,7 +166,10 @@
       <div class="card research">
         <div><h3 class="h3">Thinking about taking part in medical research?</h3>
           <p class="muted">The <strong>MedLeakCheck Record</strong> app combines the data a study asks for with what has leaked about you and shows the risk <em>before</em> you consent. This matters: a request that is harmless for most people can be risky for you.</p></div>
-        <a class="btn" routerLink="/how-it-works">How the risk is computed →</a>
+        <div class="row">
+          @if (appInfo.available()) { <a class="btn btn-primary" routerLink="/app">📱 Get the Android app</a> }
+          <a class="btn" routerLink="/how-it-works">How the risk is computed →</a>
+        </div>
       </div>
     </section>
   }

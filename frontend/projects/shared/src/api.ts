@@ -2,7 +2,7 @@ import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import {
-  AdminIncident, AdminPatientDetail, AdminPatientRow, AuditOut, BulkMark, ExposureReport, IncidentCreate,
+  AdminIncident, AdminPatientDetail, AndroidAppInfo, AdminPatientRow, AuditOut, BulkMark, ExposureReport, IncidentCreate,
   IncidentPublic, MarkResult, Meta, Overview, PatientOut, PersonaOut, PublicStats, RecordOut, RequestCodeOut,
   RiskEvaluation, Selection, StudyOut, TokenOut, UnmarkResult,
 } from './models';
@@ -27,6 +27,7 @@ export class ApiClient {
   incident(id: string) { return this.get<IncidentPublic>(`/incidents/${id}`); }
   studies() { return this.get<StudyOut[]>('/studies'); }
   personas() { return this.get<PersonaOut[]>('/demo/personas'); }
+  androidApp() { return this.get<AndroidAppInfo>('/app/android'); }
 
   // ---- auth ------------------------------------------------------------------------------
   requestCode(insuranceId: string) { return this.post<RequestCodeOut>('/auth/request-code', { insurance_id: insuranceId }); }

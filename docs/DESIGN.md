@@ -104,6 +104,8 @@ The console endpoints are deliberately unauthenticated in this demo.
    **insights** (combination effects); **recommended actions** by priority.
 4. **Leak catalogue** (public): all known incidents with filters, like the "Pwned websites" list.
 5. **How it works**: transparent explanation of the model, thresholds and limits.
+6. **Get the app** (`/app`, button in the header and on the landing page): download of the Android APK with version, size and SHA-256, and install steps
+   including the server address to enter in the app. Shown only if the deployment bundles the APK (single-container image).
 
 ### 4.2 MedLeakCheck Console (dashboard) – marking data as leaked
 * **Overview**: KPIs, leaks by custodian / data category / month, risk distribution of people, most exposed people, recent activity (audit log).

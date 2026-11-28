@@ -53,7 +53,7 @@ Verify the whole stack end-to-end (resets the demo data):
 ```bash
 python3 scripts/smoke_test.py
 ```
-What has been verified: 24 backend tests, a production build of both Angular apps, the end-to-end smoke test above, and for Android a Docker build with 76 unit tests (sample decoding, consent logic, `ApiClient` against a mock server, view models), lint without errors, and a live check that drives the app's network layer through 216 evaluations against the running API (`android/live-check.sh`).
+What has been verified: 40 backend tests, a production build of both Angular apps, the end-to-end smoke test above, and for Android a Docker build with 76 unit tests (sample decoding, consent logic, `ApiClient` against a mock server, view models), lint without errors, and a live check that drives the app's network layer through 216 evaluations against the running API (`android/live-check.sh`).
 
 ## The 5-minute demo
 
@@ -94,13 +94,29 @@ backend/    FastAPI app (app/risk.py = risk engine, app/synthetic.py = data gene
 frontend/   Angular workspace: projects/web (Check), projects/dashboard (Console), projects/shared (API client, design system, charts)
 android/    Kotlin / Compose app, Docker-based build
 docs/       DESIGN.md (concept, model, UX), openapi.json, samples/ (real API responses), screenshots/
-scripts/    node.sh (run Node tooling in Docker), smoke_test.py (end-to-end check)
+scripts/    node.sh (run Node tooling in Docker), smoke_test.py (end-to-end check), run-without-nginx.sh (single container)
+deploy/     single-container Dockerfile + compose file, Apache virtual-host templates
 ```
+
+## One container, no nginx (e.g. behind Apache)
+
+The Python backend can serve the Angular apps itself, and the image also builds the Android app, so a single container is enough: web app at `/`, Console at `/console/`, API at `/api`, Android app at `/downloads/medleakcheck-record.apk`. The web app gets a **📱 Get the app** button and a download page (version, size, SHA-256, install steps).
+
+```bash
+scripts/run-without-nginx.sh                    # build + start on 127.0.0.1:8000 and render an Apache vhost
+scripts/run-without-nginx.sh --bind 0.0.0.0     # or: open http://<host>:8000 directly (trusted network only)
+scripts/run-without-nginx.sh --no-admin --host medleakcheck.example.org   # public instance without Console and staff API
+scripts/run-without-nginx.sh --no-android       # leave out the Android build (the first build downloads the Android SDK: several minutes)
+```
+
+<img src="docs/screenshots/check-app-download.jpg" alt="MedLeakCheck: Get the Android app page with download button, version, checksum and install steps" width="60%">
+
+The generated Apache vhost has one `ProxyPass /` upstream and protects `/console` and `/api/admin` with Basic auth. Step-by-step instructions: [`deploy/README.md`](deploy/README.md).
 
 ## Development
 
 ```bash
-# backend tests (24)
+# backend tests (40)
 docker build -q -t medleakcheck-backend-dev -f - backend <<< $'FROM python:3.13-slim\nWORKDIR /srv\nCOPY requirements-dev.txt requirements.txt ./\nRUN pip install -r requirements-dev.txt'
 docker run --rm -e PYTHONPATH=/srv -v "$PWD/backend":/srv medleakcheck-backend-dev python -m pytest -q
 

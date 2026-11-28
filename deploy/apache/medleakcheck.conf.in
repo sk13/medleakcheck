@@ -1,0 +1,19 @@
+# MedLeakCheck behind Apache: ONE upstream (the container serves web app, Console and API).   Rendered by scripts/run-without-nginx.sh
+# Needs:  a2enmod proxy proxy_http headers
+<VirtualHost *:80>
+    ServerName @HOST@
+
+    ProxyPreserveHost On
+    RequestHeader set X-Forwarded-Proto "http"
+    ProxyPass        / http://@UPSTREAM@/ timeout=60
+    ProxyPassReverse / http://@UPSTREAM@/
+
+    # Staff area: the Console UI and the staff API have no login of their own, Apache provides it. Create the password file with
+    #   sudo htpasswd -c @HTPASSWD@ staff
+    <LocationMatch "^/(console|api/admin)">
+        AuthType Basic
+        AuthName "MedLeakCheck staff"
+        AuthUserFile "@HTPASSWD@"
+        Require valid-user
+    </LocationMatch>
+</VirtualHost>

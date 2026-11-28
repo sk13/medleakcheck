@@ -545,3 +545,17 @@ class Overview(BaseModel):
     by_month: list[OverviewMonth]
     top_patients: list[AdminPatientRow]
     recent_activity: list[AuditOut]
+
+
+# ------------------------------------------------------------------- Android app download
+class AndroidAppInfo(BaseModel):
+    available: bool = Field(description="False if this deployment does not bundle the Android APK")
+    filename: Optional[str] = None
+    download_url: Optional[str] = Field(default=None, description="Relative URL of the APK (works behind reverse proxies)")
+    size_bytes: Optional[int] = None
+    sha256: Optional[str] = None
+    package: Optional[str] = None
+    version_name: Optional[str] = None
+    version_code: Optional[int] = None
+    min_sdk: Optional[int] = None
+    built_at: Optional[datetime] = None

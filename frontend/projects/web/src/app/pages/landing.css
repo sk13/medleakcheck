@@ -21,3 +21,7 @@
 .inc:hover { border-color: var(--brand); text-decoration: none; transform: translateY(-2px); }
 .facts .card { border-left: 4px solid var(--brand); }
 @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; gap: 28px; } .hero { padding: 36px 0 52px; } }
+.getapp { margin-top: 22px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.getapp .btn { background: #5fd4f4; border-color: #5fd4f4; color: #06324a; }
+.getapp .btn:hover { background: #8fe3fa; border-color: #8fe3fa; text-decoration: none; }
+.getapp .more { color: #9fd9ee; font-weight: 600; }

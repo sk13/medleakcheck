@@ -12,5 +12,7 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/incident-detail').then((m) => m.IncidentDetailPage) },
   { path: 'how-it-works', title: 'How it works – MedLeakCheck',
     loadComponent: () => import('./pages/how-it-works').then((m) => m.HowItWorksPage) },
+  { path: 'app', title: 'Get the Android app – MedLeakCheck',
+    loadComponent: () => import('./pages/app-download').then((m) => m.AppDownloadPage) },
   { path: '**', redirectTo: '' },
 ];

@@ -48,3 +48,15 @@ export function sevIcon(sev: string): string {
 export function sevLevel(sev: string): RiskLevel {
   return sev === 'high' ? 'critical' : sev === 'medium' ? 'high' : sev === 'low' ? 'moderate' : 'low';
 }
+
+/** "10.6 MB" */
+export function fmtBytes(n: number): string {
+  return n >= 1 << 20 ? `${(n / (1 << 20)).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`;
+}
+const ANDROID_VERSIONS: Record<number, string> = { 21: '5.0', 23: '6.0', 24: '7.0', 26: '8.0', 28: '9', 29: '10', 30: '11', 31: '12', 33: '13', 34: '14', 35: '15' };
+/** minSdk -> "Android 8.0 or newer" */
+export function androidVersion(minSdk: number | null): string {
+  if (!minSdk) return 'a recent Android version';
+  const v = ANDROID_VERSIONS[minSdk] ?? Object.entries(ANDROID_VERSIONS).filter(([k]) => +k <= minSdk).pop()?.[1];
+  return v ? `Android ${v} or newer` : `Android (API ${minSdk}) or newer`;
+}
